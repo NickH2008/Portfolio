@@ -1,0 +1,226 @@
+#index .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+}
+
+.button {
+    background-color: cyan;
+    border: none;
+    font-size: 2vh;
+    text-decoration: none;
+}
+
+#projecten .container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    margin-top: 50px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.projectcontainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    text-align: center;
+    margin-top: 0;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.content-list {
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
+    width: 85vw;
+    list-style: none;
+    gap: 120px;
+}
+
+.welcome-container {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    animation: left 1.5s cubic-bezier(0.75, 0.14, 0.11, 1.04);
+}
+
+.welcome-container p {
+    margin-bottom: 15px;
+}
+
+.welcome-container .button {
+    margin-right: 30px;
+}
+
+.welcome-container .button:last-child {
+    margin-right: 0;
+}
+
+.image-container {
+    right: 20%;
+    top: calc(50% - 250px);
+    animation: left 1s cubic-bezier(0.75, 0.14, 0.11, 1.04);
+    width: 350px;
+    height: 500px;
+    overflow: hidden;
+    border: 2px solid #47daff;
+    border-radius: 40px;
+    box-shadow: -10px 5px 20px #47daff;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+}
+
+.image-gallery {
+    display: grid;
+    align-content: space-evenly;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    flex: 2;
+}
+
+.image-box {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 10px;
+    border-style: outset;
+    box-shadow: 5px 5px 5px 3px darkgray;
+    max-width: 165px;
+    max-height: 165px;
+    margin: 5px;
+}
+
+.split-container {
+    display: flex;
+    width: 140px;
+    height: 140px;
+}
+
+.split-container img {
+    position: absolute;
+}
+
+.image-box .left {
+    height: 140px;
+    width: 140px;
+}
+
+.image-box .right {
+    height: 140px;
+    width: 140px;
+}
+
+.welcome-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pindex {
+    padding-bottom: 20px;
+    padding-top: 10px;
+}
+
+.overmij-header {
+    display: flex;
+    width: 85%;
+    height: 25%;
+    flex-direction: row;
+    align-items: center;
+    align-content: center;
+    justify-content: space-between;
+    word-break: break-all;
+}
+
+.overmij-header .line {
+    width: 75%;
+    height: 0;
+    border: 1px solid #fff;
+    display: inline-block;
+}
+
+.overmij-header h1{
+    margin-left: 10vw;
+}
+
+.overmij-container{
+    width: 70vw;
+    height: 70vh;
+    border-style: solid;
+    border-color: white;
+    border-radius: 5px;
+    border-width: 2px;
+    margin: 0 auto;
+}
+
+.overmij-container p{
+    font-size: 48px;
+    display: flex;
+    font-weight: bold;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.overmij-container img{
+    height: 110px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.overmij-container img:hover {
+    transform: scale(1.1);
+}
+
+@media only screen and (max-width: 600px) {
+    .welcome-container {
+        font-size: 12px;
+    }
+
+    .pindex {
+        padding-bottom: 10px;
+        padding-top: 10px;
+    }
+
+    .content-list {
+        flex-direction: column-reverse;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    .image-container {
+        border-radius: 20px;
+        width: 160px;
+        height: 200px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+    }
+
+    .image-container img {
+        width: 160px;
+        height: 200px;
+    }
+
+    body {
+        margin: 0;
+    }
+}
