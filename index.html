@@ -35,7 +35,7 @@
                     <a href="contact.html" class="button"
                         style="background-color: cyan; color: black; font-weight: bold; border-style: groove; padding-top: 10px; padding-bottom: 10px; padding-left: 25px; padding-right: 25px;">Contact
                         Me</a>
-                    <a href="aboutme.html" class="button"
+                    <a href="#overmij-container" class="button scroll-button shine-button"
                         style="background-color: black; color: white; border-style: groove; padding-top: 10px; padding-bottom: 10px; padding-left: 25px; padding-right: 25px; font-weight: bold;">Resume
                         ↓</a>
                 </div>
@@ -49,28 +49,113 @@
     </ul>
     <div class="overmij-header">
         <h1>Over mij</h1>
-   
+
         <div class="line"></div>
     </div>
 
-    <div class="overmij-container">
+    <div class="overmij-container" id="overmij-container">
         <p>Mijn skills</p>
-        <img src="images/html.png" alt="">
-        <img src="images/css.png" alt="">
-        <img src="images/javascript.png" alt="">
-        <img src="images/php.png" alt="">
-        <img src="images/blender.png" alt="">
-        <img src="images/github.png" alt="">
-        <img src="images/unity.png" alt="">
-        <img src="images/vsc.png" alt="">
-        <img src="images/figma.png" alt="">
+        <div class="skills-container">
+            <img src="images/html.png" alt="HTML"
+                data-content="I've used HTML a lot, almost every project I had so far has HTML in it. HTML is very easy and so I am very good at it.">
+            <img src="images/css.png" alt="CSS"
+                data-content="I use normal CSS in every single HTML site, I am not insane with it yet but I do know more than just the basics.">
+            <img src="images/javascript.png" alt="JavaScript"
+                data-content="I have javascript in only a few projects, I am not that good at it yet but I am learning. Unless you're talking about 2D games, I know a lot about that since my game is made in javascript for 2D.">
+            <img src="images/php.png" alt="PHP"
+                data-content="I just started with PHP all I have so far is the questbook, I know a small amount of SQL and mySQL Workbench. I am still learning a lot about it.">
+            <img src="images/blender.png" alt="Blender"
+                data-content="I also just started with Blender, I am learning how to make 3D models. I am not that good at it yet but I am learning a lot very fast.">
+            <img src="images/github.png" alt="GitHub"
+                data-content="I use Github pretty much only for saving every project that I make, it's very easy to use and I like it a lot.">
+            <img src="images/unity.png" alt="Unity"
+                data-content="I am amazing at Unity game engine yet, but it's not that hard either. I'm currently learning 3D VR game development with it.">
+            <img src="images/vsc.png" alt="VS Code"
+                data-content="Visual studio code is my base coding platform. I use it for everything except for Unity, which I use Visual Studio for.">
+            <img src="images/figma.png" alt="Figma"
+                data-content="I use Figma for making designs for my projects. I have a design for almost every project I make. It's very easy to use and I like it a lot.">
+            <div id="hover-line" class="hidden"></div>
+        </div>
+        <div id="skill-box" class="hidden"></div>
+    </div>
+    <div class="highlights">
+        <h1>Highlighted Projects</h1>
+        <div class="highlight-item">
+            <a href="https://592503.klas4s24.mid-ica.nl/JS-game/">
+                <img src="/images/js-game.png" alt="Projects">
+            </a>
+            <div>
+                <h2>War of Futures</h2>
+                <p>Dit is mijn eerste en meteen mijn beste JavaScript project. Ik heb dit gemaakt in de tweede periode,
+                    Het is een 2D game volledig gemaakt uit
+                    javascript. Het is een namaak van de oude game Age Of War. Al was het mijn eerste keer met
+                    javascript, leerde ik wel erg snel hoe ik een element van links naar rechts kreeg en weer terug. Dit
+                    was in my opinion het leukste project tot heden.</p>
+                <ion-icon name="logo-html5" style="color: orange;"></ion-icon>
+                <ion-icon name="logo-css3" style="color: #3e51fd;"></ion-icon>
+            </div>
+        </div>
+        <div class="highlight-item">
+
+            <div>
+                <h2>Gastenboek</h2>
+                <p>Dit is mijn Gastenboek, mijn aller eerste PHP project dat begon in onze derde periode.
+                    Hierbij leerde wij werken met localhost en hoe je een database kan maken.
+                    Dit was ook onze eerste opdracht waar ik zelf erg veel moeite mee had. Hierbij leerde
+                    ik ook meteen MYSQL Workbench
+                    en over hoe je connecties moet maken. Het process van het leren was erg leuk en leerzaam, maar het
+                    was erg lastig om te doen.
+                </p>
+                <ion-icon name="logo-html5" style="color: orange;"></ion-icon>
+                <ion-icon name="logo-css3" style="color: #3e51fd;"></ion-icon>
+                <ion-icon name="logo-javascript" style="color: yellow;"></ion-icon>
+                <img src="/images/php.png" style="width: 80px; height: auto;">
+            </div>
+            <a href="project2.html">
+                <img src="/images/gastenboek.png" alt="gastenboek">
+            </a>
+        </div>
+        <div class="highlight-item">
+            <a href="https://592503.klas4s24.mid-ica.nl/gamecraft/">
+                <img src="/images/groep_foto.jpg" alt="Group Project">
+            </a>
+            <div>
+                <h2>GameCraft</h2>
+                <p>Dit was mijn eerste groepsproject—nog wat slordig, maar absoluut een sterke start van het schooljaar.
+                    Dit heb ik samen met mijn groepje gemaakt in de tweede periode.
+                    In dit project heb ik me vooral gefocust op styling, waarbij ik veel heb geleerd over
+                    het bewegen van elementen en het creëren van een opvallend uiterlijk. Dit was ook mijn eerste
+                    ervaring met responsiveness.
+                    Hoewel vaak wordt gezegd dat responsiveness uitdagend kan zijn, vond ik het
+                    verrassend makkelijk. Het was interessant om te leren over hoe je met elementen moet spelen. Ik heb
+                    veel lol gehad met mijn groepje en alles was met gemak optijd af. </p>
+                <ion-icon name="logo-html5" style="color: orange;"></ion-icon>
+                <ion-icon name="logo-css3" style="color: #3e51fd;"></ion-icon>
+                <ion-icon name="logo-javascript" style="color: yellow;"></ion-icon>
+            </div>
+        </div>
     </div>
 
+    <div class="footer-bottom">
+        <p>© 2024 Copyright: Nick Robin Heinhuis</p>
+    </div>
 
     <div id="particlesjs"></div>
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="/javascript/responsivemenu.js"></script>
     <script src="/javascript/particle-init.js"></script>
+    <script src="/javascript/skills.js"></script>
+    <script>
+        document.querySelectorAll('.scroll-button').forEach(button => {
+            button.addEventListener('click', function (event) {
+                event.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 </body>
 
 </html>
