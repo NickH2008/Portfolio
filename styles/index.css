@@ -354,7 +354,6 @@ ion-icon {
 
     .skills-container{
         display: flex;
-        gap: 5px;
         flex-wrap: wrap;
         align-content: center;
     }
@@ -382,7 +381,7 @@ ion-icon {
 
     .overmij-container {
         width: 80vw;
-        height: 60vh;
+        height: 65vh;
         border-style: solid;
         border-color: white;
         border-radius: 5px;
