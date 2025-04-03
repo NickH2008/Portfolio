@@ -315,6 +315,7 @@ ion-icon {
         height: auto;
         border-radius: 20px;
         margin-bottom: 20px;
+        margin-top: 10vh;
     }
 
     .image-container img {
@@ -327,7 +328,11 @@ ion-icon {
     }
 
     .overmij-header .line {
-        width: 50%;
+        display: none;
+    }
+
+    .overmij-header h1 {
+        margin-left: 33vw;
     }
 
     .overmij-container p {
@@ -373,6 +378,16 @@ ion-icon {
 
     .highlight-item img {
         width: 80%;
+    }
+
+    .overmij-container {
+        width: 80vw;
+        height: 60vh;
+        border-style: solid;
+        border-color: white;
+        border-radius: 5px;
+        border-width: 2px;
+        margin: 0 auto;
     }
 
 }
