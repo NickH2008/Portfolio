@@ -24,7 +24,7 @@ header {
     position: absolute;
     top: 5%;
     left: -8%;
-    z-index: 1000;
+    z-index: 1000; 
 }
 
 .hamburger {
