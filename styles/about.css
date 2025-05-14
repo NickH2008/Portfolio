@@ -25,7 +25,7 @@
      margin-right: 20px;
      border: 2px solid #fff;
      box-shadow: -10px 5px 20px #47daff;
-     animation: top 1.7Rs cubic-bezier(0.75, 0.14, 0.11, 1.04);
+     animation: top 1.7s cubic-bezier(0.75, 0.14, 0.11, 1.04);
  }
 
  .profile-image {
