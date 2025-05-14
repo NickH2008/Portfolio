@@ -18,4 +18,4 @@ jobs:
           server: klas4s24.mid-ica.nl
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: :Portfolio/
+          server-dir: /
