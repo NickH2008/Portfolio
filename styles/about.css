@@ -135,7 +135,7 @@
  }
 
  .overmij-container img {
-     height: 7rem;
+     height: 7rem; !important;
      width: auto;
      transition: transform 0.3s ease;
  }
