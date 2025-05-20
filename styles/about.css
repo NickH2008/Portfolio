@@ -134,12 +134,6 @@
      margin-top: 30px;
  }
 
- .overmij-container img {
-     height: 5rem;
-     width: auto;
-     transition: transform 0.3s ease;
- }
-
  .overmij-container img:hover {
      transform: scale(1.1);
  }
