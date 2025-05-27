@@ -372,11 +372,12 @@ ion-icon {
 
     .highlight-item p {
         font-size: 15px;
-        max-width: 250px;
+        max-width: 310px;
     }
 
     .highlight-item img {
         width: 80%;
+        margin-right: 0;
     }
 
     .overmij-container {
