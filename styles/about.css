@@ -19,8 +19,8 @@
  }
 
  .profile-image img {
-     width: 300px;
-     height: 390px;
+     width: 25rem;
+     height: auto;
      border-radius: 15%;
      margin-right: 20px;
      border: 2px solid #fff;
@@ -168,14 +168,13 @@
  .image-box {
      background: #fff;
      border-radius: 20px;
-     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
      text-align: center;
      padding: 10px;
      border-style: outset;
      box-shadow: 5px 5px 5px 3px darkgray;
-     max-width: 165px;
-     max-height: 165px;
      margin: 5px;
+     width: 14rem;
+     height: 14rem;
  }
 
  .split-container {
@@ -189,13 +188,13 @@
  }
 
  .image-box .left {
-     height: 140px;
-     width: 140px;
+     height: 12rem;
+     width: 12rem;
  }
 
  .image-box .right {
-     height: 140px;
-     width: 140px;
+     height: 12rem;
+     width: 12rem;
  }
 
  @media only screen and (max-width: 600px) {
@@ -203,25 +202,32 @@
          margin: 0;
          margin-bottom: 20px;
          text-align: center;
+         font-size: 40px;
+     }
+
+     .about-text p{
+    line-height: 1.4;
      }
 
      .image-box {
          box-shadow: 2px 2px 2px 3px darkgray;
+         width: 5rem;
+         height: 5rem;
      }
 
      .image-box .right {
-         height: 65px;
-         width: 65px;
+         height: 3.5rem;
+         width: 3.5rem;
      }
 
      .image-box .left {
-         height: 65px;
-         width: 65px;
+         height: 3.5rem;
+         width: 3.5rem;
      }
 
      .split-container {
-         height: 65px;
-         width: 65px;
+         height: 5rem;
+         width: 5rem;
      }
 
      .profile-image img {
@@ -274,28 +280,22 @@
      }
 
      .about-text p {
-         font-size: 12px;
+         font-size: 16px;
      }
 
      .image-box .right {
-         height: 60px;
-         width: 60px;
-         height: 120px;
-         width: 120px;
+         height: 6rem;
+         width: 6rem;
      }
 
      .image-box .left {
-         height: 60px;
-         width: 60px;
-         height: 120px;
-         width: 120px;
+         height: 6rem;
+         width: 6rem;
      }
 
      .split-container {
          width: 60px;
          height: 60px;
-         width: 120px;
-         height: 120px;
      }
 
      .image-gallery {
@@ -307,6 +307,8 @@
 
      .image-box {
          box-shadow: 2px 2px 2px 3px darkgray;
+         width: 8rem;
+         height: 8rem;
      }
 
      body::after {
@@ -324,41 +326,4 @@
          flex-wrap: wrap;
      }
 
- }
-
- @media only screen and (min-width: 601px) and (max-width: 1000px) {
-     .about-text p {
-         font-size: 12px;
-     }
-
-     .image-box .right {
-         height: 120px;
-         width: 120px;
-     }
-
-     .image-box .left {
-         height: 120px;
-         width: 120px;
-     }
-
-     .split-container {
-         width: 120px;
-         height: 120px;
-     }
-
-     .image-gallery {
-         gap: 20px;
-         display: flex;
-     }
-
-
-     .image-box {
-         box-shadow: 2px 2px 2px 3px darkgray;
-     }
-
-     .profile-image img {
-         width: 230px;
-         height: 320px;
-         border-radius: 15px;
-     }
  }
