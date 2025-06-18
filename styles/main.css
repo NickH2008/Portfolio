@@ -46,7 +46,7 @@ header {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: -1;
+    z-index: -2;
 }
 
 nav {
@@ -84,7 +84,7 @@ nav a.active {
     opacity: 0;
     animation: top 1s cubic-bezier(0.75, 0.14, 0.11, 1.04) forwards;
     animation-delay: 150ms;
-    font-size: 15px;
+    font-size: 20px;
 }
 
 .about-button {
@@ -92,7 +92,7 @@ nav a.active {
     opacity: 0;
     animation: top 1s cubic-bezier(0.75, 0.14, 0.11, 1.04) forwards;
     animation-delay: 200ms;
-    font-size: 15px;
+    font-size: 20px;
 }
 
 .project-button {
@@ -100,7 +100,7 @@ nav a.active {
     opacity: 0;
     animation: top 1s cubic-bezier(0.75, 0.14, 0.11, 1.04) forwards;
     animation-delay: 250ms;
-    font-size: 15px;
+    font-size: 20px;
 }
 
 @keyframes left {

@@ -12,7 +12,7 @@ const handleOnUp = (e) => {
     track.dataset.mouseDownAt = "0";
     track.dataset.prevPercentage = track.dataset.percentage;
     const clickDuration = new Date().getTime() - clickStartTime;
-    if (clickDuration < 150) { 
+    if (clickDuration < 300) {
         const target = e.target.closest('.photo');
         if (target) {
             const link = target.getAttribute('data-link');

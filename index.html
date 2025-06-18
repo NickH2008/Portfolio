@@ -25,6 +25,9 @@
     </header>
 
     <ul class="content-list">
+            <video autoplay muted loop class="background-video">
+                <source src="images/homebackground.mp4" type="video/mp4">
+            </video>
         <li>
             <div class="welcome-container">
                 <h1 style="text-shadow: 2px 2px #000000;">Nick Heinhuis</h1>
@@ -36,7 +39,7 @@
                         style="background-color: cyan; color: black; font-weight: bold; border-style: groove; padding-top: 10px; padding-bottom: 10px; padding-left: 25px; padding-right: 25px;">Contact
                         Me</a>
                     <a href="#overmij-container" class="button scroll-button shine-button"
-                        style="background-color: black; color: white; border-style: groove; padding-top: 10px; padding-bottom: 10px; padding-left: 25px; padding-right: 25px; font-weight: bold;">Resume
+                        style="background-color: black; color: white; border-style: groove; padding-top: 10px; padding-bottom: 10px; padding-left: 25px; padding-right: 25px; font-weight: bold;">Continue
                         ↓</a>
                 </div>
             </div>
@@ -47,33 +50,28 @@
             </div>
         </li>
     </ul>
-    <div class="overmij-header">
-        <h1>About me</h1>
-
-        <div class="line"></div>
-    </div>
 
     <div class="overmij-container" id="overmij-container">
         <p>My skills</p>
         <div class="skills-container">
             <img src="images/html.png" alt="HTML"
-                data-content="I've used HTML a lot, almost every project I had so far has HTML in it. HTML is very easy and so I am very good at it.">
+                data-content="I've used HTML a lot, almost every project I had so far has HTML in it. I learned HTML very quickly and I know a lot about. There is still a lot of improvement to be made though.">
             <img src="images/css.png" alt="CSS"
-                data-content="I use normal CSS in every single HTML site, I am not insane with it yet but I do know more than just the basics.">
+                data-content="I also use CSS with every project that has HTML, I am still learning CSS to this day, I already know a lot about it and I could call myself advanced with it. I know how to use Flexbox and Grid, and I can make a lot of different designs with it.">
             <img src="images/javascript.png" alt="JavaScript"
-                data-content="I have javascript in only a few projects, I am not that good at it yet but I am learning. Unless you're talking about 2D games, I know a lot about that since my game is made in javascript for 2D.">
+                data-content="I used Javascript in a few projects, I am not that good at it yet if we're talking about animations for sites. But I did make a full game out of JavaScript as you can see in my projects.">
             <img src="images/php.png" alt="PHP"
-                data-content="I just started with PHP all I have so far is the questbook, I know a small amount of SQL and mySQL Workbench. I am still learning a lot about it.">
+                data-content="I just started with PHP and I'm learning it bit for bit. It's very hard and I'm not a big fan of the program language. But it is going to be needed for a lot of upcoming projects so I have to continue trying!">
             <img src="images/blender.png" alt="Blender"
-                data-content="I also just started with Blender, I am learning how to make 3D models. I am not that good at it yet but I am learning a lot very fast.">
+                data-content="I also just started with Blender, it's not difficult at all and I'm learning it at a very quick pace. I am currently learning how to make good 3D models and how to turn 2D into 3D.">
             <img src="images/github.png" alt="GitHub"
-                data-content="I use Github pretty much only for saving every project that I make, it's very easy to use and I like it a lot.">
+                data-content="Github is the base platform I use for literally every project I have and ever will have. I use it to save my projects and in group projects we also use it to share and fuse our commits. ">
             <img src="images/unity.png" alt="Unity"
-                data-content="I am amazing at Unity game engine yet, but it's not that hard either. I'm currently learning 3D VR game development with it.">
+                data-content="I am still a beginner with Unity but just like Blender it's very easy and you learn it very fast. In my opinion Unity is very boring, I expected to have more fun with Unity than I actually am.">
             <img src="images/vsc.png" alt="VS Code"
-                data-content="Visual studio code is my base coding platform. I use it for everything except for Unity, which I use Visual Studio for.">
+                data-content="I used Visual Studio Code to learn the basics such as HTML/CSS and partly JavaScript. I still use it from time to time, but nowadays I switched to PHPStorm for my projects since it has a lot more features and is way more advanced for PHP.">
             <img src="images/figma.png" alt="Figma"
-                data-content="I use Figma for making designs for my projects. I have a design for almost every project I make. It's very easy to use and I like it a lot.">
+                data-content="I use Figma to make designs for all my projects. Figma is a very easy to use platform and I understood it in a second. I always make the design before programming the project to reality.">
             <div id="hover-line" class="hidden"></div>
         </div>
         <div id="skill-box" class="hidden"></div>
@@ -89,9 +87,9 @@
                 <p>This is my first and also my best JavaScript project. I made this in my first year. It's a 2D game made completely out of JavaScript
                 It's a copy of the old game Age of War. Even though it was my first time with JavaScript I enjoyed every bit of it and learned it insanely fast.
                 It's been my favorite project since the start of my study, and I've gotten a lot of compliments for how far I went beyond the requirements needed to complete this project.</p>
-                <img src="images/vsc.png" style="width: 50px; height: auto;">
-                <ion-icon name="logo-html5" style="color: orange;"></ion-icon>
-                <ion-icon name="logo-css3" style="color: #3e51fd;"></ion-icon>
+                <img src="images/html.png" alt="HTML" class="language-icon">
+                <img src="images/css.png" alt="CSS" class="language-icon">
+                <img src="images/javascript.png" alt="JavaScript" class="language-icon">
             </div>
         </div>
         <div class="highlight-item">
@@ -103,10 +101,9 @@
                     I am also learning a lot about PHP and SQL through this project. It's a great experience to work with a group and learn from each other.
                     I am very excited to see how this project will turn out  in the end.
                 </p>
-                <ion-icon name="" style="color: orange;"></ion-icon>
-                <img src="/images/html.png" style="width: 50px; height: auto;">
-                <img src="/images/css.png" style="width: 50px; height: auto;">
-                <img src="/images/javascript.png" style="width: 50px; height: auto;">
+                <img src="images/html.png" alt="HTML" class="language-icon">
+                <img src="images/css.png" alt="CSS" class="language-icon">
+                <img src="images/javascript.png" alt="JavaScript" class="language-icon">
                 <img src="/images/php.png" style="width: 50px; height: auto;">
 
             </div>
@@ -128,10 +125,9 @@
                     Although it is often said that responsiveness can be challenging, I found it
                     surprisingly easy. It was interesting to learn about how to play with elements. I had
                     a lot of fun with my group and everything was easily finished on time. </p>
-                <img src="images/vsc.png" style="width: 50px; height: auto;">
-                <ion-icon name="logo-html5" style="color: orange;"></ion-icon>
-                <ion-icon name="logo-css3" style="color: #3e51fd;"></ion-icon>
-                <ion-icon name="logo-javascript" style="color: yellow;"></ion-icon>
+                <img src="images/html.png" alt="HTML" class="language-icon">
+                <img src="images/css.png" alt="CSS" class="language-icon">
+                <img src="images/javascript.png" alt="JavaScript" class="language-icon">
 
             </div>
         </div>

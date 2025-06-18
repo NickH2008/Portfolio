@@ -50,22 +50,22 @@
 
 .slide>.text {
     position: absolute;
-    bottom: 25%;
-    right: -40px;
+    top: 80%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     color: white;
+    text-align: center;
     transition: all .4s ease;
 }
 
 .slide>.text h2 {
     font-size: 4rem;
-    margin-bottom: 0;
-    text-shadow: 2px 2px #000000;
+    text-shadow: 4px 4px #000000;
 }
 
 .slide>.text p {
     font-size: 1.5rem;
-    margin-top: .5rem;
-    text-shadow: 2px 2px #000000;
+    text-shadow: 3px 3px #000000;
 }
 
 .slide .photo::before {
@@ -140,8 +140,6 @@
     }
 
     .slide>.text {
-        bottom: 10%;
-        right: 45vw;
         text-align: center;
     }
 
