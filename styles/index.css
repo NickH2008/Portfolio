@@ -280,15 +280,14 @@ ion-icon {
 
     .image-container {
         border-radius: 20px;
-        width: 260px;
+        width: 170px;
         height: auto;
-        border-radius: 20px;
         margin-bottom: 20px;
-        margin-top: 14vh;
+        margin-top: 5vh;
     }
 
     .image-container img {
-        width: 260px;
+        width: 170px;
         height: auto;
     }
 
@@ -342,7 +341,7 @@ ion-icon {
 
     .highlight-item img {
         width: 80%;
-        margin-right: 0;
+        margin: 1rem 0;
     }
 
     .overmij-container {
