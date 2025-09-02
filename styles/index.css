@@ -126,7 +126,7 @@
     border-radius: 5px;
     border-width: 2px;
     margin: 0 auto;
-    margin-top: 5rem;
+    margin-top: 8rem;
 }
 
 .overmij-container p {
@@ -347,12 +347,16 @@ ion-icon {
 
     .overmij-container {
         width: 80vw;
-        height: 65vh;
+        height: 70vh;
         border-style: solid;
         border-color: white;
         border-radius: 5px;
         border-width: 2px;
-        margin: 0 auto;
+        /*margin: 0 auto;*/
+    }
+
+    .language-icon{
+        width: 10vw !important;
     }
 
 }

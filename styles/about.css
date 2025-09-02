@@ -266,11 +266,6 @@
      .about-text h2 {
          left: 0;
      }
-
-     nav a {
-         padding: 0 10px;
-         font-size: 8px;
-     }
  }
 
  @media only screen and (min-width: 601px) and (max-width: 1000px) {
