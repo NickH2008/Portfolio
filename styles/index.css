@@ -330,6 +330,14 @@ ion-icon {
         flex-direction: column;
     }
 
+    /* Make the image (the <a> that wraps it) appear first on mobile */
+    .highlight-item > a {
+        order: -1;
+    }
+    .highlight-item > div {
+        order: 0;
+    }
+
     .hightlights h2{
         font-size: 15px;
     }
