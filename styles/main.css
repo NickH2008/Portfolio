@@ -80,26 +80,26 @@ nav a.active {
 }
 
 .home-button {
-    transform: translateY(-550%);
+    transform: translateY(-100%);
     opacity: 0;
-    animation: top 1s cubic-bezier(0.75, 0.14, 0.11, 1.04) forwards;
-    animation-delay: 150ms;
+    animation: top 0.2s cubic-bezier(0.75, 0.14, 0.11, 1.04) forwards;
+    animation-delay: 0ms;
     font-size: 20px;
 }
 
 .about-button {
-    transform: translateY(-550%);
+    transform: translateY(-100%);
     opacity: 0;
-    animation: top 1s cubic-bezier(0.75, 0.14, 0.11, 1.04) forwards;
-    animation-delay: 200ms;
+    animation: top 0.2s cubic-bezier(0.75, 0.14, 0.11, 1.04) forwards;
+    animation-delay: 0ms;
     font-size: 20px;
 }
 
 .project-button {
-    transform: translateY(-550%);
+    transform: translateY(-100%);
     opacity: 0;
-    animation: top 1s cubic-bezier(0.75, 0.14, 0.11, 1.04) forwards;
-    animation-delay: 250ms;
+    animation: top 0.2s cubic-bezier(0.75, 0.14, 0.11, 1.04) forwards;
+    animation-delay: 0ms;
     font-size: 20px;
 }
 
@@ -113,7 +113,7 @@ nav a.active {
 
 @keyframes top {
     0% {
-        transform: translateY(-50%);
+        transform: translateY(-450%);
         opacity: 0;
     }
 
