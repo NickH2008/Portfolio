@@ -113,7 +113,7 @@ nav a.active {
 
 @keyframes top {
     0% {
-        transform: translateY(-550%);
+        transform: translateY(-50%);
         opacity: 0;
     }
 
