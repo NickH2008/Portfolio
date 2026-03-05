@@ -50,9 +50,18 @@ form button:hover {
     align-items: center;
 }
 
+#message{
+    width: 500px;
+    max-width: 500px;
+}
+
 @media only screen and (max-width: 600px) {
 
     form {
         width: 70%;
+    }
+
+    #message{
+        width: 100%;
     }
 }
