@@ -1,0 +1,657 @@
+/* ---------------- About Profile ---------------- */
+
+.about-profile {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.about-image-container {
+    overflow: hidden;
+    max-width: 380px;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background: var(--color-surface);
+}
+
+.about-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-profile-content>p {
+    margin-top: 20px;
+    color: var(--color-text-muted);
+}
+
+.info-header {
+    margin-bottom: 25px;
+}
+
+
+/* ---------------- Skills Section ---------------- */
+
+.skills-section {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border-top: 1px solid var(--color-border);
+}
+
+.skills-ticker {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    overflow: hidden;
+}
+
+
+/* ---------------- Skills Rows ---------------- */
+
+.skills-row {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.skills-label {
+    flex-shrink: 0;
+    width: 145px;
+    color: var(--color-primary-light);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.skills-track-window {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+
+/* ---------------- Skills Track ---------------- */
+
+.skills-track {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: max-content;
+    will-change: transform;
+}
+
+
+/* ---------------- Skills Track Animations ---------------- */
+
+.skills-row[data-direction="right"] .skills-track,
+.skills-row[data-direction="left"] .skills-track {
+    animation-duration: var(--ticker-duration);
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+}
+
+.skills-row[data-direction="right"] .skills-track {
+    animation-name: ticker-right;
+}
+
+.skills-row[data-direction="left"] .skills-track {
+    animation-name: ticker-left;
+}
+
+.skills-row:hover .skills-track {
+    animation-play-state: paused;
+}
+
+
+/* ---------------- Individual Skill Items ---------------- */
+
+.skill-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 58px;
+    padding: 12px 25px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+        border-color var(--transition-fast),
+        background var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.skill-item:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: white;
+}
+
+
+/* ---------------- Skills Animation Keyframes ---------------- */
+
+@keyframes ticker-right {
+    from {
+        transform: translateX(var(--ticker-start));
+    }
+
+    to {
+        transform: translateX(var(--ticker-end));
+    }
+}
+
+@keyframes ticker-left {
+    from {
+        transform: translateX(var(--ticker-start));
+    }
+
+    to {
+        transform: translateX(var(--ticker-end));
+    }
+}
+
+
+/* ---------------- Interests Section ---------------- */
+
+.interests-section {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid var(--color-border);
+}
+
+.interest-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+
+/* ---------------- Interest Cards ---------------- */
+
+.interest-card {
+    position: relative;
+    height: 260px;
+    min-width: 0;
+    overflow: visible;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.interest-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background: var(--color-surface);
+    transition:
+        inset 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.4s ease;
+}
+
+.interest-card:hover,
+.interest-card:focus-visible {
+    z-index: 10;
+    outline: none;
+}
+
+
+/* ---------------- Interest Card Expanded Background ---------------- */
+
+.interest-card:hover::before,
+.interest-card:focus-visible::before {
+    inset: -45px -12px;
+    border-color: var(--color-primary);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ---------------- Interest Preview ---------------- */
+
+.interest-preview {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: var(--color-surface);
+    opacity: 1;
+    transition:
+        opacity 0.35s ease,
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.interest-card:hover .interest-preview,
+.interest-card:focus-visible .interest-preview {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+}
+
+
+/* ---------------- Interest Icons ---------------- */
+
+.interest-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: var(--color-background-light);
+    color: var(--color-primary-light);
+    font-size: 1.6rem;
+    transition:
+        transform 0.4s ease,
+        background 0.3s ease;
+}
+
+.interest-card:hover .interest-icon,
+.interest-card:focus-visible .interest-icon {
+    transform: translateY(-8px);
+    background: var(--color-primary);
+}
+
+.interest-preview h3 {
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+
+.interest-hint {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    opacity: 0.65;
+}
+
+
+/* ---------------- Expanded Interest Content ---------------- */
+
+.interest-detail {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: hidden;
+    border-radius: 7px;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        inset 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease,
+        visibility 0s linear 0.4s;
+}
+
+.interest-card:hover .interest-detail,
+.interest-card:focus-visible .interest-detail {
+    inset: -45px -12px;
+    opacity: 1;
+    visibility: visible;
+    transition:
+        inset 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease 0.1s,
+        visibility 0s;
+}
+
+
+/* ---------------- Interest Images ---------------- */
+
+.interest-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 7px;
+    background: var(--color-background-light);
+}
+
+.interest-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to top,
+            rgba(5, 9, 17, 0.95) 0%,
+            rgba(5, 9, 17, 0.65) 40%,
+            rgba(5, 9, 17, 0.05) 100%);
+}
+
+.interest-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    transform: scale(1.12);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.interest-card:hover .interest-image img,
+.interest-card:focus-visible .interest-image img {
+    transform: scale(1);
+}
+
+
+/* ---------------- Interest Description ---------------- */
+
+.interest-content {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 26px;
+    background: transparent;
+    transform: translateY(20px);
+    opacity: 0;
+    transition:
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease;
+}
+
+.interest-card:hover .interest-content,
+.interest-card:focus-visible .interest-content {
+    transform: translateY(0);
+    opacity: 1;
+    transition-delay: 0.15s;
+}
+
+.interest-content .section-eyebrow {
+    margin-bottom: 10px;
+    color: var(--color-primary-light);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+}
+
+.interest-content h3 {
+    margin-bottom: 10px;
+    color: white;
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    line-height: 1.2;
+}
+
+.interest-content>p:last-child {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+
+/* ---------------- Work Experience ---------------- */
+
+.experience-section {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--color-border);
+}
+
+.experience-card {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 30px;
+    padding: 32px;
+}
+
+.experience-date {
+    color: var(--color-primary-light);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.experience-content h3 {
+    font-size: 1.3rem;
+}
+
+.experience-role {
+    margin: 5px 0 15px;
+    color: var(--color-primary-light);
+    font-size: 0.9rem;
+}
+
+.experience-content>p:last-child {
+    color: var(--color-text-muted);
+}
+
+
+/* ---------------- Responsive Layout: Tablet ---------------- */
+
+@media (max-width: 850px) {
+
+    .about-profile {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-image-container {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .skills-row {
+        gap: 15px;
+    }
+
+    .skills-label {
+        width: 115px;
+        font-size: 0.7rem;
+    }
+
+    .skills-track {
+        gap: 10px;
+    }
+
+    .interest-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .interest-card {
+        height: 300px;
+    }
+
+    .interest-card:hover::before,
+    .interest-card:focus-visible::before {
+        inset: -20px -8px;
+    }
+
+    .interest-card:hover .interest-detail,
+    .interest-card:focus-visible .interest-detail {
+        inset: -20px -8px;
+    }
+
+    .interest-content {
+        padding: 18px;
+    }
+
+    .interest-content>p:last-child {
+        font-size: 0.8rem;
+    }
+}
+
+
+/* ---------------- Responsive Layout: Phone ---------------- */
+
+@media (max-width: 560px) {
+
+    .skills-ticker {
+        gap: 20px;
+    }
+
+    .skills-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .skills-label {
+        width: auto;
+    }
+
+    .skills-track-window {
+        width: 100%;
+    }
+
+    .skill-item {
+        min-height: 45px;
+        padding: 9px 15px;
+        font-size: 0.8rem;
+    }
+
+    .interest-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .interest-card {
+        height: 300px;
+    }
+
+    .interest-card:hover::before,
+    .interest-card:focus-visible::before {
+        inset: -10px -4px;
+    }
+
+    .interest-card:hover .interest-detail,
+    .interest-card:focus-visible .interest-detail {
+        inset: -10px -4px;
+    }
+
+    .interest-preview {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 15px;
+    }
+
+    .interest-preview h3 {
+        flex: 1;
+        font-size: 0.95rem;
+        white-space: normal;
+    }
+
+    .interest-icon {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+    }
+
+    .interest-content {
+        padding: 16px;
+    }
+
+    .interest-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .interest-content .section-eyebrow {
+        font-size: 0.55rem;
+    }
+
+    .interest-content>p:last-child {
+        font-size: 0.75rem;
+        line-height: 1.5;
+    }
+
+    .interest-hint {
+        display: none;
+    }
+
+    .experience-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 24px;
+    }
+}
+
+
+/* ---------------- Touchscreen Interaction ---------------- */
+
+@media (hover: none),
+(pointer: coarse) {
+
+    .interest-card:hover::before {
+        inset: 0;
+        border-color: var(--color-border);
+        box-shadow: none;
+    }
+
+    .interest-card:hover .interest-preview {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+    }
+
+    .interest-card:hover .interest-icon {
+        transform: none;
+        background: var(--color-background-light);
+    }
+
+    .interest-card:hover .interest-detail {
+        inset: 0;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .interest-card:hover .interest-image img {
+        transform: scale(1.12);
+    }
+
+    .interest-card:hover .interest-content {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+}
+
+
+/* ---------------- Reduced Motion Accessibility ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skills-track {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .interest-card::before,
+    .interest-card,
+    .interest-preview,
+    .interest-icon,
+    .interest-detail,
+    .interest-content,
+    .interest-image img {
+        transition: none !important;
+    }
+
+    .interest-card:hover,
+    .interest-card:focus-visible {
+        transform: none;
+    }
+}

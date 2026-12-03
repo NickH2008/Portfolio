@@ -1,0 +1,17 @@
+/* Cards used on the About page (interests + experience) */
+
+.interest-card,
+.experience-card {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background: var(--color-surface);
+    transition:
+        border-color var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.interest-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-primary);
+}

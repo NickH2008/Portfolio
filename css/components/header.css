@@ -1,0 +1,113 @@
+.site-header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(var(--container-width), calc(100% - 48px));
+    height: var(--header-height);
+    margin: 0 auto;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.site-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.site-logo span {
+    color: var(--color-primary);
+}
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.navigation-link {
+    position: relative;
+    padding: 8px 0;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    transition: color var(--transition-fast);
+}
+
+.navigation-link:hover,
+.navigation-link.active {
+    color: var(--color-text);
+}
+
+.navigation-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--color-primary);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-fast);
+}
+
+.navigation-link:hover::after,
+.navigation-link.active::after {
+    transform: scaleX(1);
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-surface);
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    margin: 4px auto;
+    background: var(--color-text);
+    transition: transform var(--transition-fast);
+}
+
+@media (max-width: 700px) {
+    .site-header {
+        height: 72px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .main-navigation {
+        position: absolute;
+        top: 72px;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px;
+        border: 1px solid var(--color-border);
+        background: var(--color-background-light);
+    }
+
+    .main-navigation.is-open {
+        display: flex;
+    }
+
+    .navigation-link {
+        padding: 14px 4px;
+    }
+
+    .navigation-link::after {
+        display: none;
+    }
+}

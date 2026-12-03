@@ -1,0 +1,592 @@
+/* ---------------- Hero Section ---------------- */
+
+.home-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 80px;
+    width: min(var(--container-width), calc(100% - 48px));
+    min-height: 650px;
+    margin: 0 auto;
+    padding: 80px 0;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    margin-bottom: 10px;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.hero-content h1 span {
+    color: var(--color-primary-light);
+}
+
+.hero-content h2 {
+    margin-bottom: 24px;
+    color: var(--color-text-muted);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 400;
+}
+
+.hero-description {
+    max-width: 570px;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+
+/* ---------------- Name Glow Animation ---------------- */
+
+.hero-content h1 .name-glow {
+    display: inline-block;
+    color: var(--color-primary-light);
+    background: linear-gradient(
+            110deg,
+            var(--color-primary-light) 0%,
+            var(--color-primary-light) 30%,
+            #00c8ff 45%,
+            #b3f0ff 50%,
+            #00c8ff 55%,
+            var(--color-primary-light) 70%,
+            var(--color-primary-light) 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: name-glow 7s ease-in-out infinite;
+}
+
+@keyframes name-glow {
+    0%, 15% {
+        background-position: 100% 0;
+    }
+
+    85%, 100% {
+        background-position: -100% 0;
+    }
+}
+
+
+/* ---------------- Hacker Text Animation ---------------- */
+
+.hacker-text {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: fit-content;
+    min-height: 1.4em;
+    white-space: pre;
+    color: var(--color-text-muted);
+}
+
+.hacker-letter {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: center;
+    color: var(--color-text-muted);
+    transition: color 0.2s ease,
+    text-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hacker-letter.is-scrambling {
+    color: var(--color-primary-light);
+    text-shadow: 0 0 5px rgba(0, 150, 255, 0.7),
+    0 0 12px rgba(0, 150, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.hacker-space {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 0.3em;
+}
+
+
+/* ---------------- Profile Image Container ---------------- */
+
+.hero-image-container {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    margin: 0 auto;
+}
+
+.hero-image-stage {
+    position: relative;
+    z-index: 1;
+    width: 120%;
+    margin-left: -10%;
+}
+
+
+/* ---------------- Profile Image Ambient Glow ---------------- */
+
+.hero-image-container::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 1;
+    left: 50%;
+    bottom: 8%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(
+            circle,
+            rgba(0, 140, 255, 0.38) 0%,
+            rgba(0, 100, 255, 0.24) 35%,
+            rgba(0, 100, 255, 0.10) 60%,
+            transparent 75%
+    );
+    filter: blur(35px);
+    opacity: 0.9;
+    animation: portrait-aura 5s ease-in-out infinite;
+    pointer-events: none;
+    transition: filter 0.4s ease,
+    background 0.4s ease;
+}
+
+.hero-image-container:hover::before {
+    filter: blur(45px) brightness(1.5);
+    background: radial-gradient(
+            circle,
+            rgba(0, 170, 255, 0.55) 0%,
+            rgba(0, 120, 255, 0.34) 35%,
+            rgba(0, 100, 255, 0.15) 60%,
+            transparent 75%
+    );
+}
+
+
+/* ---------------- Profile Image ---------------- */
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 700px;
+    object-fit: contain;
+    object-position: bottom center;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 0 18px rgba(0, 140, 255, 0.18));
+    transition: transform 0.4s ease,
+    filter 0.4s ease;
+}
+
+.hero-image-container:hover .hero-image {
+    transform: scale(1.035);
+    filter: drop-shadow(0 0 25px rgba(0, 140, 255, 0.3));
+}
+
+
+/* ---------------- Tooth Sparkle ---------------- */
+
+.tooth-sparkle {
+    position: absolute;
+    z-index: 2;
+    top: 36%;
+    left: 54%;
+    width: 19px;
+    height: 19px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+}
+
+.tooth-sparkle::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    clip-path: polygon(
+            50% 0%,
+            62% 38%,
+            100% 50%,
+            62% 62%,
+            50% 100%,
+            38% 62%,
+            0% 50%,
+            38% 38%
+    );
+}
+
+.tooth-sparkle::after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    top: -3px;
+    right: -3px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 7px 2px rgba(255, 255, 255, 0.8);
+}
+
+.tooth-sparkle.is-sparkling {
+    animation: tooth-sparkle-flash 0.55s ease-out forwards;
+}
+
+
+/* ---------------- Profile Image Animations ---------------- */
+
+@keyframes portrait-aura {
+    0%, 100% {
+        opacity: 0.55;
+        scale: 0.95;
+    }
+
+    50% {
+        opacity: 1;
+        scale: 1.08;
+    }
+}
+
+@keyframes tooth-sparkle-flash {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    35% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+}
+
+
+/* ---------------- Introduction Section ---------------- */
+
+.home-introduction {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    border-top: 1px solid var(--color-border);
+}
+
+.home-introduction .section-heading {
+    margin-bottom: 0;
+}
+
+.introduction-content {
+    max-width: 600px;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.introduction-content p + p {
+    margin-top: 18px;
+}
+
+
+/* ---------------- Featured Projects Section ---------------- */
+
+.home-projects {
+    border-top: 1px solid var(--color-border);
+}
+
+.home-projects .section-heading {
+    margin-bottom: 40px;
+}
+
+.featured-project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+
+/* ---------------- Featured Project Cards ---------------- */
+
+.featured-project-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.featured-project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--color-primary-light);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.featured-project-card > img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-border);
+    transition: transform 0.5s ease;
+}
+
+.featured-project-card:hover > img {
+    transform: scale(1.04);
+}
+
+.featured-project-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+}
+
+.project-category {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--color-primary-light);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.featured-project-content h3 {
+    margin-bottom: 12px;
+    font-size: 1.35rem;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+
+.featured-project-content p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.75;
+}
+
+.project-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 24px;
+    color: var(--color-primary-light);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: gap 0.25s ease;
+}
+
+.featured-project-card:hover .project-card-link {
+    gap: 14px;
+}
+
+
+/* ---------------- All Projects Button ---------------- */
+
+.section-button {
+    margin-top: 36px;
+}
+
+
+/* ---------------- Jump-In Animations ---------------- */
+
+@keyframes jump-in {
+    0% {
+        opacity: 0;
+        transform: translateY(55px) scale(0.94);
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(-7px) scale(1.015);
+    }
+
+    85% {
+        transform: translateY(3px) scale(0.995);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.home-hero .reveal.is-visible,
+.home-introduction.reveal.is-visible,
+.home-projects.reveal.is-visible {
+    animation: jump-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+
+/* ---------------- Introduction Stagger ---------------- */
+
+.home-introduction .section-heading,
+.home-introduction .introduction-content {
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.home-introduction.is-visible .section-heading {
+    animation: jump-in 0.75s ease both;
+    animation-delay: 0.15s;
+}
+
+.home-introduction.is-visible .introduction-content {
+    animation: jump-in 0.75s ease both;
+    animation-delay: 0.35s;
+}
+
+
+/* ---------------- Project Stagger ---------------- */
+
+.home-projects .section-heading,
+.home-projects .featured-project-card,
+.home-projects .section-button {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.home-projects.is-visible .section-heading {
+    animation: jump-in 0.75s ease both;
+    animation-delay: 0.1s;
+}
+
+.home-projects.is-visible .featured-project-card {
+    animation: jump-in 0.75s ease both;
+}
+
+.home-projects.is-visible .featured-project-card:nth-child(1) {
+    animation-delay: 0.25s;
+}
+
+.home-projects.is-visible .featured-project-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.home-projects.is-visible .featured-project-card:nth-child(3) {
+    animation-delay: 0.55s;
+}
+
+.home-projects.is-visible .section-button {
+    animation: jump-in 0.75s ease both;
+    animation-delay: 0.7s;
+}
+
+
+/* ---------------- Tablet Layout ---------------- */
+
+@media (max-width: 900px) {
+    .home-hero {
+        gap: 45px;
+    }
+
+    .featured-project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ---------------- Mobile Layout ---------------- */
+
+@media (max-width: 700px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        padding: 65px 0;
+    }
+
+    .hero-image-container {
+        pointer-events: none;
+    }
+
+    .hero-image-stage {
+        width: 110%;
+        margin-left: -5%;
+    }
+
+    .hero-image {
+        pointer-events: none;
+    }
+
+    .home-introduction {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .featured-project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-project-content {
+        padding: 22px;
+    }
+}
+
+
+/* ---------------- Reduced Motion Accessibility ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .home-hero .reveal.is-visible,
+    .home-introduction.reveal.is-visible,
+    .home-projects.reveal.is-visible,
+    .home-introduction.is-visible .section-heading,
+    .home-introduction.is-visible .introduction-content,
+    .home-projects.is-visible .section-heading,
+    .home-projects.is-visible .featured-project-card,
+    .home-projects.is-visible .section-button {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .featured-project-card,
+    .featured-project-card > img,
+    .hacker-letter,
+    .hero-image,
+    .hero-image-container::before {
+        transition: none;
+        animation: none;
+    }
+
+    .tooth-sparkle {
+        animation: none;
+    }
+}

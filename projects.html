@@ -4,113 +4,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles/main.css">
-    <link rel="stylesheet" href="styles/project.css">
-    <title>Projects</title>
-    <link rel="icon" href="images/site pfp.png" type="image/svg+xml">
+    <meta name="description" content="A showcase of projects by Nick Heinhuis.">
+    <title>Projects | Nick Heinhuis</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components/header.css">
+    <link rel="stylesheet" href="css/components/footer.css">
+    <link rel="stylesheet" href="css/components/animations.css">
+    <link rel="stylesheet" href="css/pages/projects.css">
+
+    <!-- Background particles -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
+    <script src="js/particle-init.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+    <!-- 3D project ribbon (self-hosted) -->
+    <script src="js/vendor/gsap.min.js" defer></script>
+    <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="js/pages/projects.js" defer></script>
+    <script type="module" src="js/pages/projects-3d.js"></script>
 </head>
 
-<body class="project-body">
-    <header>
-        <div class="hamburger">
-            <div></div>
-            <div></div>
-            <div></div>
-        </div>
-        <nav class="navbar">
-            <a href="index.html" class="home-button">HOME</a>
-            <a href="aboutme.html" class="about-button">ABOUT</a>
-            <a href="projects.html" class="active project-button">PROJECTS</a>
+<body>
+    <div id="particlesjs"></div>
+
+    <header class="site-header">
+        <a class="site-logo" href="index.html">NH<span>.</span></a>
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="main-navigation">
+            <a class="navigation-link" href="index.html">Home</a>
+            <a class="navigation-link" href="about.html">About</a>
+            <a class="navigation-link active" href="projects.html">Projects</a>
         </nav>
     </header>
-    <div class="slider" id="slider" data-mouse-down-at="0" data-prev-percentage="0">
-        <div class="slide">
-            <div class="photo" data-link="https://592503.klas4s24.mid-ica.nl/goede-doel/">
-                <img src="images/goededoel.png" alt="" draggable="false">
-            </div>
-            <div class="text">
-                <h2>Goede doel</h2>
-                <p>My very first site made with HTML/CSS</p>
-            </div>
-        </div>
-        <div class="slide">
-            <div class="photo" data-link="https://592503.klas4s24.mid-ica.nl/yardsolicitatie/">
-                <img src="images/yard.png" alt="" draggable="false">
-            </div>
-            <div class="text">
-                <h2>Yard site</h2>
-                <p>Copy made of the site Yard.</p>
-            </div>
-        </div>
-        <div class="slide">
-            <div class="photo" data-link="https://592503.klas4s24.mid-ica.nl/gamecraft/">
-                <img src="images/groep_foto.jpg" alt="" draggable="false">
-            </div>
-            <div class="text">
-                <h2>Gamecraft</h2>
-                <p>The very first Group Project I've been in.</p>
-            </div>
-        </div>
-        <div class="slide">
-            <div class="photo" data-link="https://592503.klas4s24.mid-ica.nl/JS-game/">
-                <img src="images/js-game.png" alt="" draggable="false">
-            </div>
-            <div class="text">
-                <h2>JS Game</h2>
-                <p>My very first project with JavaScript, this is my copy of the game Age Of War. Completely made with JavaScript</p>
-            </div>
-        </div>
-        <div class="slide">
-            <div class="photo" data-link="https://592503.klas4s24.mid-ica.nl/ergowijzer/">
-                <img src="/images/ergowijzer.png" alt="FDE" draggable="false">
-            </div>
-            <div class="text">
-                <h2>Ergowijzer</h2>
-                <p>De groepsopdracht in mijn groepje Numero Uno!</p>
-            </div>
-        </div>
-        <div class="slide">
-            <div class="photo" data-link="https://592503.klas4s24.mid-ica.nl/pizzacat/">
-                <img src="/images/pizzacatpage.png" alt="FDE" draggable="false">
-            </div>
-            <div class="text">
-                <h2>Food Delivery Express</h2>
-                <p>The FDE project with our team called Huilende Mwannen.</p>
-            </div>
-        </div>
-        <div class="slide">
-            <div class="photo" data-link="https://592503.klas4s24.mid-ica.nl/e-learning/">
-                <img src="/images/e-learning.png" alt="FDE" draggable="false">
-            </div>
-            <div class="text">
-                <h2>E-Learning</h2>
-                <p>The solo e-learning project made with Fetch and Async</p>
-            </div>
-        </div>
-        <div class="slide">
-            <div class="photo" data-link="https://592503.klas4s24.mid-ica.nl/pizzacat/">
-                <img src="/images/nep.png" alt="FDE" draggable="false">
-            </div>
-            <div class="text">
-                <h2>Under Construction</h2>
-                <p>NOTING</p>
-            </div>
-        </div>
-        <div class="slide">
-            <div class="photo" data-link="https://592503.klas4s24.mid-ica.nl/pizzacat/">
-                <img src="/images/nep.png" alt="FDE" draggable="false">
-            </div>
-            <div class="text">
-                <h2>Under Construction</h2>
-                <p>NOTING</p>
-            </div>
-        </div>
-    </div>
-    <div id="particlesjs"></div>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="/javascript/particle-init.js"></script>
-    <script src="/javascript/project.js"></script>
-    <script src="/javascript/responsivemenu.js"></script>
+
+    <main class="projects" id="projects">
+
+        <section class="page-intro reveal">
+            <p class="section-eyebrow">SELECTED WORK · 2024—2026</p>
+            <h1>Things I've <span>built</span></h1>
+            <p>A collection of experiments, challenges and projects I've worked on while developing my skills.
+                Scroll to spin through them, hover a project to take a closer look.</p>
+        </section>
+
+        <!-- The 3D ribbon is inserted before this list on large screens.
+             Everywhere else (phones, tablets, reduced motion, no WebGL) the list is shown as cards. -->
+        <ul class="pj-list" id="pj-list"></ul>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© <span class="current-year"></span> Nick Heinhuis</p>
+        <p>Designed and developed by me.</p>
+    </footer>
 </body>
 
 </html>

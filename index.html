@@ -2,165 +2,198 @@
 <html lang="en">
 
 <head>
+    <!-- Page Metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nick Heinhuis</title>
-    <link rel="stylesheet" href="styles/main.css">
-    <link rel="stylesheet" href="styles/index.css">
-    <link rel="icon" href="images/site pfp.png" type="image/svg+xml">
+    <meta name="description" content="The personal portfolio of Nick Heinhuis, a software developer.">
+    <title>Nick Heinhuis | Portfolio</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components/header.css">
+    <link rel="stylesheet" href="css/components/footer.css">
+    <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/components/animations.css">
+    <link rel="stylesheet" href="css/pages/index.css">
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
+    <script src="js/particle-init.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/pages/index.js" defer></script>
 </head>
 
 <body>
-<header>
-    <div class="hamburger">
-        <div></div>
-        <div></div>
-        <div></div>
-    </div>
-    <nav class="navbar">
-        <a href="index.html" class="active home-button">HOME</a>
-        <a href="aboutme.html" class="about-button">ABOUT</a>
-        <a href="projects.html" class="project-button">PROJECTS</a>
+<!-- Background Particles -->
+<div id="particlesjs"></div>
+
+<!-- Header and Navigation -->
+<header class="site-header">
+    <a class="site-logo" href="index.html">NH<span>.</span></a>
+
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="main-navigation">
+        <a class="navigation-link active" href="index.html">Home</a>
+        <a class="navigation-link" href="about.html">About</a>
+        <a class="navigation-link" href="projects.html">Projects</a>
     </nav>
 </header>
 
-<ul class="content-list">
-    <video autoplay muted loop class="background-video">
-        <source src="images/homebackground.mp4" type="video/mp4">
-    </video>
-    <li>
-        <div class="welcome-container">
-            <h1 style="text-shadow: 2px 2px #000000;">Nick Heinhuis</h1>
-            <p class="pindex" style="text-shadow: 2px 2px #000000;">Beginner Software Developer</p>
-            <p class="pindex" style="text-shadow: 2px 2px #000000;">Sports Enthusiast</p>
-            <p class="pindex" style="text-shadow: 2px 2px #000000;">Amazing Teamworker</p>
-            <div class="welcome-buttons">
-                <a href="contact.html" class="button"
-                   style="background-color: cyan; color: black; font-weight: bold; border-style: groove; padding-top: 10px; padding-bottom: 10px; padding-left: 25px; padding-right: 25px;">Contact
-                    Me</a>
-                <a href="#overmij-container" class="button scroll-button shine-button"
-                   style="background-color: black; color: white; border-style: groove; padding-top: 10px; padding-bottom: 10px; padding-left: 25px; padding-right: 25px; font-weight: bold;">Continue
-                    ↓</a>
+<!-- Main Content -->
+<main>
+
+    <!-- Hero Section -->
+    <section class="home-hero">
+        <div class="hero-content reveal">
+            <p class="section-eyebrow">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hi, I'm <span class="name-glow">Nick Heinhuis</span></h1>
+
+            <!-- Hacker Text Animation -->
+            <h2 class="hacker-text" aria-label="Software Developer">
+                <span class="hacker-letter" aria-hidden="true">S</span><span class="hacker-letter"
+                                                                             aria-hidden="true">o</span><span
+                    class="hacker-letter" aria-hidden="true">f</span><span class="hacker-letter"
+                                                                           aria-hidden="true">t</span><span
+                    class="hacker-letter" aria-hidden="true">w</span><span class="hacker-letter"
+                                                                           aria-hidden="true">a</span><span
+                    class="hacker-letter" aria-hidden="true">r</span><span class="hacker-letter"
+                                                                           aria-hidden="true">e</span><span
+                    class="hacker-space" aria-hidden="true"> </span><span class="hacker-letter"
+                                                                          aria-hidden="true">D</span><span
+                    class="hacker-letter" aria-hidden="true">e</span><span class="hacker-letter"
+                                                                           aria-hidden="true">v</span><span
+                    class="hacker-letter" aria-hidden="true">e</span><span class="hacker-letter"
+                                                                           aria-hidden="true">l</span><span
+                    class="hacker-letter" aria-hidden="true">o</span><span class="hacker-letter"
+                                                                           aria-hidden="true">p</span><span
+                    class="hacker-letter" aria-hidden="true">e</span><span class="hacker-letter"
+                                                                           aria-hidden="true">r</span>
+            </h2>
+
+            <p class="hero-description">
+                I enjoy creating websites, applications and interactive experiences.
+                I like learning new technologies and turning ideas into working projects.
+            </p>
+
+            <!-- Hero Buttons -->
+            <div class="hero-actions">
+                <a class="button button-primary" href="projects.html">View my projects</a>
+                <a class="button button-secondary" href="about.html">More about me</a>
             </div>
         </div>
-    </li>
-    <li>
-        <div class="image-container">
-            <img src="images/pfp.jpg" alt="Profile Image">
+
+        <!-- Profile Image and Effects -->
+        <div class="hero-image-container reveal">
+            <div class="hero-image-stage">
+                <img class="hero-image" src="assets/profile.png" alt="Portrait of Nick Heinhuis">
+                <span class="tooth-sparkle" aria-hidden="true"></span>
+            </div>
         </div>
-    </li>
-</ul>
+    </section>
 
-<div class="overmij-container" id="overmij-container">
-    <p>My skills</p>
-    <div class="skills-container">
-        <img src="images/html.png" alt="HTML"
-             data-content="I know pretty much every basic of HTML, I use it in every project I make. I know how to make forms, tables, and I also know how to make a good structure for a website.">
-        <img src="images/css.png" alt="CSS"
-             data-content="CSS is the second language I learned together with HTML, I know how to make a good design for a website. I also know how to make a website responsive and I know how to use Flexbox and Grid.">
-        <img src="images/javascript.png" alt="JavaScript"
-             data-content="JavaScript is my favorite language so far, I've made a full 2D game with only JavaScript. I know how to make functions, loops, and I also know how to use the DOM.">
-        <img src="images/php.png" alt="PHP"
-             data-content="I just started with PHP and I'm learning it bit for bit. It's very hard in my opinion but I am going to use it in every upcoming project.">
-        <img src="images/blender.png" alt="Blender"
-             data-content="I just started with Blender, it's not difficult at all and I'm learning it at a very quick pace. I am currently learning how to make good 3D models and how to turn 2D models into 3D models.">
-        <img src="images/github.png" alt="GitHub"
-             data-content="Github is the base platform I use for literally every project I have and ever will have. I use it to save my projects and in group projects we also use it to share and fuse our commits. ">
-        <img src="images/unity.png" alt="Unity"
-             data-content="With Unity I made my first VR game, it was very boring and I don't like to work with Unity nor C#. But I do know the basics of Unity and I can make simple games with it.">
-        <img src="images/vsc.png" alt="VS Code"
-             data-content="I used Visual Studio Code to learn the basics such as HTML/CSS and partly JavaScript. I still use it from time to time, but nowadays I switched to PHPStorm for my projects since it has a lot more features and is way more advanced for PHP.">
-        <img src="images/figma.png" alt="Figma"
-             data-content="I use Figma to create designs for all my projects. Figma is a very easy to use platform and I understood it in a second. I also use it to look at other people's projects or idea's.">
-        <div id="hover-line" class="hidden"></div>
-    </div>
-    <div id="skill-box" class="hidden"></div>
-</div>
-<div class="highlights">
-    <h1>Highlighted Projects</h1>
-    <div class="highlight-item">
-        <a href="https://592503.klas4s24.mid-ica.nl/JS-game/">
-            <img src="/images/js-game.png" alt="Projects">
-        </a>
-        <div>
-            <h2>War of Futures</h2>
-            <p>This is my first and also my best JavaScript project. I made this in my first year. It's a 2D game made
-                completely out of JavaScript
-                It's a copy of the old game Age of War. Even though it was my first time with JavaScript I enjoyed every
-                bit of it and learned it insanely fast.
-                It's been my favorite project since the start of my study, and I've gotten a lot of compliments for how
-                far I went beyond the requirements needed to complete this project.</p>
-            <img src="images/html.png" alt="HTML" class="language-icon">
-            <img src="images/css.png" alt="CSS" class="language-icon">
-            <img src="images/javascript.png" alt="JavaScript" class="language-icon">
+    <!-- Introduction Section -->
+    <section class="home-introduction page-section reveal">
+        <div class="section-heading">
+            <p class="section-eyebrow">A LITTLE INTRODUCTION</p>
+            <h2>Building things through <span>code</span></h2>
         </div>
-    </div>
 
-    <div class="highlight-item">
-        <a href="https://592503.klas4s24.mid-ica.nl/e-learning/">
-            <img src="/images/e-learning.png" alt="Group Project">
-        </a>
-        <div>
-            <h2>E-Learning</h2>
-            <p>This is my first project of the second year, an e-learning application where users can practice
-                translating words between Dutch and English in both directions. It was a solo project, so I was
-                responsible for the full development process.
-                During this project, I worked with JavaScript Fetch and Async for the first time, which made it
-                quite challenging but also very educational. In the end, I learned a lot from the experience, and I’m
-                proud of how the application turned out, both in functionality and design.</p>
-            <img src="images/html.png" alt="HTML" class="language-icon">
-            <img src="images/css.png" alt="CSS" class="language-icon">
-            <img src="images/javascript.png" alt="JavaScript" class="language-icon">
-            <img src="images/php.png" alt="JavaScript" class="language-icon">
-
-        </div>
-    </div>
-
-    <div class="highlight-item">
-        <a href="https://592503.klas4s24.mid-ica.nl/pizzacat/">
-            <img src="/images/pizzacatpage.png" alt="FDE">
-        </a>
-        <div>
-            <h2>FDE</h2>
-            <p>Food Delivery Express is a group project we just finished making. It's a big pizza ordering site made
-                with Fetch API and PHP.
-                I made this project together with my group in the last period of our first year. I mainly focused on the
-                front-end part of the project, where I learned a lot about
-                using Fetch API to get data from a database and displaying it on a website. I also learned how to use
-                PHP to connect to a database and retrieve data.
-                This was my first experience with PHP and it was quite challenging, but I enjoyed it a lot. The project
-                was finished on time and we received good feedback from our teachers.
+        <div class="introduction-content">
+            <p>
+                I'm a software development student with an interest in web development,
+                programming and creative technology. I enjoy working on projects where
+                I can combine problem-solving with design.
             </p>
-            <img src="images/html.png" alt="HTML" class="language-icon">
-            <img src="images/css.png" alt="CSS" class="language-icon">
-            <img src="images/javascript.png" alt="JavaScript" class="language-icon">
-            <img src="/images/php.png" class="language-icon">
+
+            <p>
+                Every project gives me the opportunity to improve my skills, experiment
+                with new ideas and learn something new.
+            </p>
+
+            <a class="text-link" href="about.html">Get to know me <span>→</span></a>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="home-projects page-section reveal">
+        <div class="section-heading">
+            <p class="section-eyebrow">WHAT I'VE BEEN WORKING ON</p>
+            <h2>Featured <span>projects</span></h2>
+        </div>
+
+        <!-- Featured Project Cards -->
+        <div class="featured-project-grid">
+
+            <!-- War of Futures Project -->
+            <a
+                    class="featured-project-card"
+                    href="https://592503.klas4s24.mid-ica.nl/JS-game/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+            >
+                <img src="assets/projects/war-of-futures.jpg" alt="War of Futures project">
+
+                <div class="featured-project-content">
+                    <span class="project-category">JavaScript Game</span>
+                    <h3>War of Futures</h3>
+                    <p>A 2D strategy game inspired by classic lane-based battle games.</p>
+                    <span class="project-card-link">View project <span>→</span></span>
+                </div>
+            </a>
+
+            <!-- Food Delivery Express Project -->
+            <a
+                    class="featured-project-card"
+                    href="https://592503.klas4s24.mid-ica.nl/pizzacat/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+            >
+                <img src="assets/projects/food-delivery.jpg" alt="Food Delivery Express project">
+
+                <div class="featured-project-content">
+                    <span class="project-category">Web Development</span>
+                    <h3>Food Delivery Express</h3>
+                    <p>A group project focused on building a pizza ordering website.</p>
+                    <span class="project-card-link">View project <span>→</span></span>
+                </div>
+            </a>
+
+            <!-- E-Learning Project -->
+            <a
+                    class="featured-project-card"
+                    href="https://592503.klas4s24.mid-ica.nl/e-learning/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+            >
+                <img src="assets/projects/e-learning.jpg" alt="E-Learning project">
+
+                <div class="featured-project-content">
+                    <span class="project-category">Web Development</span>
+                    <h3>E-Learning</h3>
+                    <p>A project exploring language switching and asynchronous JavaScript.</p>
+                    <span class="project-card-link">View project <span>→</span></span>
+                </div>
+            </a>
 
         </div>
-    </div>
 
-</div>
+        <!-- All Projects Button -->
+        <a class="button button-secondary section-button" href="projects.html">See all projects</a>
+    </section>
 
-<div class="footer-bottom">
-    <p>© 2024 Copyright: Nick Robin Heinhuis</p>
-</div>
+</main>
 
-<div id="particlesjs"></div>
-<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-<script src="/javascript/responsivemenu.js"></script>
-<script src="/javascript/particle-init.js"></script>
-<script src="/javascript/skills.js"></script>
-<script>
-    document.querySelectorAll('.scroll-button').forEach(button => {
-        button.addEventListener('click', function (event) {
-            event.preventDefault();
-            const targetId = this.getAttribute('href').substring(1);
-            const targetElement = document.getElementById(targetId);
-            targetElement.scrollIntoView({behavior: 'smooth'});
-        });
-    });
-</script>
-<script src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<!-- Footer -->
+<footer class="site-footer">
+    <p>© <span class="current-year"></span> Nick Heinhuis</p>
+    <p>Designed and developed by me.</p>
+</footer>
 </body>
 
 </html>

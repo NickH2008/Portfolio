@@ -1,0 +1,196 @@
+/* ---------------- Global Variables ---------------- */
+
+:root {
+    --color-background: #080b12;
+    --color-background-light: #0e1420;
+    --color-surface: #111a29;
+    --color-surface-light: #172337;
+    --color-primary: #2585ff;
+    --color-primary-light: #54a0ff;
+    --color-text: #f4f7fc;
+    --color-text-muted: #a3afc2;
+    --color-border: #26364d;
+
+    --font-main: Arial, Helvetica, sans-serif;
+
+    --container-width: 1200px;
+    --header-height: 82px;
+
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.35s ease;
+}
+
+
+/* ---------------- Global Reset ---------------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ---------------- HTML Settings ---------------- */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+}
+
+
+/* ---------------- Body Styling ---------------- */
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    line-height: 1.6;
+}
+
+
+/* ---------------- Default Element Styling ---------------- */
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ---------------- Text Selection ---------------- */
+
+::selection {
+    background: var(--color-primary);
+    color: white;
+}
+
+
+/* ---------------- Main Content Layer ---------------- */
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ---------------- Background Particles ---------------- */
+
+#particlesjs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#particlesjs canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ---------------- General Page Sections ---------------- */
+
+.page-section {
+    width: min(var(--container-width), calc(100% - 48px));
+    margin: 0 auto;
+    padding: 100px 0;
+}
+
+
+/* ---------------- Section Headings ---------------- */
+
+.section-heading {
+    max-width: 680px;
+    margin-bottom: 42px;
+}
+
+.section-eyebrow {
+    margin-bottom: 12px;
+    color: var(--color-primary-light);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-heading h2,
+.info-header h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+}
+
+.section-heading h2 span,
+.info-header h2 span,
+.page-intro h1 span {
+    color: var(--color-primary-light);
+}
+
+.section-heading > p:last-child {
+    margin-top: 16px;
+    color: var(--color-text-muted);
+}
+
+
+/* ---------------- Page Introduction ---------------- */
+
+.page-intro {
+    width: min(var(--container-width), calc(100% - 48px));
+    margin: 0 auto;
+    padding: 110px 0 40px;
+    text-align: center;
+}
+
+.page-intro h1 {
+    margin-bottom: 18px;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 1.1;
+}
+
+.page-intro > p:last-child {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+}
+
+
+/* ---------------- General Text Links ---------------- */
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    color: var(--color-primary-light);
+    font-weight: 700;
+    transition: gap var(--transition-fast);
+}
+
+.text-link:hover {
+    gap: 16px;
+}
+
+
+/* ---------------- Mobile Layout ---------------- */
+
+@media (max-width: 700px) {
+
+    .page-section {
+        padding: 70px 0;
+    }
+
+    .page-intro {
+        padding-top: 85px;
+    }
+}

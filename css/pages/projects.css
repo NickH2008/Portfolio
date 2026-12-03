@@ -1,0 +1,296 @@
+/* =========================================================
+   PROJECTS PAGE
+   - default: stacked cards
+   - large screens: 3D ribbon (projects-3d.js adds .is-3d)
+   ========================================================= */
+
+.projects {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------------- Stacked cards ---------------- */
+
+.pj-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: min(var(--container-width), calc(100% - 48px));
+    margin: 0 auto;
+    padding: 30px 0 100px;
+    list-style: none;
+}
+
+.pj-card-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    transition: transform var(--transition-normal), border-color var(--transition-normal);
+}
+
+.pj-card-link:hover,
+.pj-card-link:focus-visible {
+    transform: translateY(-6px);
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+.pj-card-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--color-surface-light);
+}
+
+.pj-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.pj-card-link:hover .pj-card-media img {
+    transform: scale(1.05);
+}
+
+.pj-card-number {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.pj-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+}
+
+.pj-card-meta {
+    margin-bottom: 10px;
+    color: var(--color-primary-light);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.pj-card-body h2 {
+    margin-bottom: 10px;
+    font-size: 1.35rem;
+}
+
+.pj-card-body p {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+}
+
+.pj-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    list-style: none;
+}
+
+.pj-tags li {
+    padding: 5px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+}
+
+.pj-card-cta {
+    margin-top: auto;
+    padding-top: 22px;
+    color: var(--color-primary-light);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .pj-list {
+        grid-template-columns: 1fr;
+        padding-bottom: 70px;
+    }
+
+    .pj-card-body {
+        padding: 20px;
+    }
+}
+
+
+/* ---------------- 3D ribbon ---------------- */
+
+.projects.is-3d .pj-list {
+    display: none;
+}
+
+.pj3d-track {
+    position: relative;
+    width: 100%;
+}
+
+/* Fallback when GSAP is missing: the track is tall and the stage sticks. */
+.pj3d-track:not(.is-gsap) .pj3d-stage {
+    position: sticky;
+    top: 0;
+}
+
+.pj3d-stage {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.pj3d-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Heading + counter */
+
+.pj3d-head {
+    position: absolute;
+    top: 28px;
+    left: max(24px, calc((100% - var(--container-width)) / 2));
+    pointer-events: none;
+}
+
+.pj3d-head .section-eyebrow {
+    margin-bottom: 6px;
+}
+
+.pj3d-head h2 {
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+}
+
+.pj3d-head h2 span {
+    color: var(--color-primary-light);
+}
+
+.pj3d-counter {
+    position: absolute;
+    top: 30px;
+    right: max(24px, calc((100% - var(--container-width)) / 2));
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    pointer-events: none;
+}
+
+.pj3d-counter .pj-count-total {
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Info panel for the project in focus */
+
+.pj3d-info {
+    position: absolute;
+    bottom: 96px;
+    left: max(24px, calc((100% - var(--container-width)) / 2));
+    width: min(420px, 38vw);
+    padding: 22px 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: rgba(14, 20, 32, 0.93);
+    backdrop-filter: blur(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.pj3d-info.is-out {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.pj3d-info .pj-card-meta {
+    display: block;
+}
+
+.pj3d-info h3 {
+    margin-bottom: 8px;
+    font-size: 1.6rem;
+    line-height: 1.2;
+}
+
+.pj3d-info p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.pj3d-info .pj-tags {
+    margin-top: 14px;
+}
+
+.pj3d-link {
+    display: inline-flex;
+    gap: 8px;
+    margin-top: 16px;
+    color: var(--color-primary-light);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: gap var(--transition-fast);
+}
+
+.pj3d-link:hover {
+    gap: 14px;
+}
+
+/* Project number buttons */
+
+.pj-progress {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    display: flex;
+    gap: 8px;
+    transform: translateX(-50%);
+}
+
+.pj-cell {
+    --k: 0;
+    width: 40px;
+    height: 34px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--color-primary) calc(var(--k) * 100%), var(--color-surface));
+    color: var(--color-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+
+.pj-cell:hover,
+.pj-cell:focus-visible,
+.pj-cell[aria-current="true"] {
+    border-color: var(--color-primary-light);
+    outline: none;
+}
+
+.pj-hint {
+    position: absolute;
+    right: max(24px, calc((100% - var(--container-width)) / 2));
+    bottom: 40px;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    pointer-events: none;
+}

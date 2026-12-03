@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Page Metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn more about Nick Heinhuis, his interests and skills.">
+    <title>About | Nick Heinhuis</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components/header.css">
+    <link rel="stylesheet" href="css/components/footer.css">
+    <link rel="stylesheet" href="css/components/cards.css">
+    <link rel="stylesheet" href="css/components/animations.css">
+    <link rel="stylesheet" href="css/pages/about.css">
+    <link rel="stylesheet" href="css/pages/interest-overlay.css">
+
+    <!-- JavaScript Files -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
+    <script src="js/particle-init.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/pages/about.js" defer></script>
+    <script src="js/pages/interest-overlay.js" defer></script>
+</head>
+
+<body>
+
+<!-- Animated Background -->
+<div id="particlesjs"></div>
+
+<!-- Site Header and Navigation -->
+<header class="site-header">
+    <a class="site-logo" href="index.html">NH<span>.</span></a>
+
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="main-navigation">
+        <a class="navigation-link" href="index.html">Home</a>
+        <a class="navigation-link active" href="about.html">About</a>
+        <a class="navigation-link" href="projects.html">Projects</a>
+    </nav>
+</header>
+
+<!-- Main About Page Content -->
+<main class="about-page">
+
+    <!-- Page Introduction -->
+    <section class="page-intro reveal">
+        <p class="section-eyebrow">GET TO KNOW ME</p>
+        <h1>About <span>me</span></h1>
+        <p>
+            A little more about who I am, what I enjoy doing and the things
+            I'm interested in.
+        </p>
+    </section>
+
+    <!-- Personal Profile and Introduction -->
+    <section class="about-profile page-section reveal">
+
+        <div class="about-image-container">
+            <img src="assets/guitarprofile.png" alt="Portrait of Nick Heinhuis">
+        </div>
+
+        <div class="about-profile-content">
+
+            <div class="info-header">
+                <p class="section-eyebrow">WHO AM I?</p>
+                <h2>A developer who likes to <span>create</span></h2>
+            </div>
+
+            <p>
+                I'm Nick, a software development student who enjoys working
+                with technology and creating digital experiences.
+            </p>
+
+            <p>
+                I started learning development because I like understanding
+                how things work and building something of my own. From websites
+                to small games, I enjoy the process of turning an idea into
+                something people can use.
+            </p>
+
+            <p>
+                I'm always interested in improving my skills, trying different
+                tools and exploring new ways to solve problems.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Skills and Technologies -->
+    <section class="skills-section page-section reveal">
+
+        <div class="section-heading">
+            <p class="section-eyebrow">WHAT I WORK WITH</p>
+            <h2>My <span>skills</span></h2>
+            <p>Technologies, tools and personal qualities.</p>
+        </div>
+
+        <!-- Animated Skills Ticker -->
+        <div class="skills-ticker">
+
+            <!-- Programming Languages -->
+            <div class="skills-row" data-direction="right">
+                <div class="skills-label">Languages</div>
+
+                <div class="skills-track-window">
+                    <div class="skills-track">
+                        <span class="skill-item">HTML</span>
+                        <span class="skill-item">CSS</span>
+                        <span class="skill-item">JavaScript</span>
+                        <span class="skill-item">PHP</span>
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">C#</span>
+                        <span class="skill-item">Java</span>
+                        <span class="skill-item">MAUI</span>
+                        <span class="skill-item">Laravel</span>
+                        <span class="skill-item">Tailwind</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Software and Development Tools -->
+            <div class="skills-row" data-direction="left">
+                <div class="skills-label">Software &amp; Tools</div>
+
+                <div class="skills-track-window">
+                    <div class="skills-track">
+                        <span class="skill-item">Blender</span>
+                        <span class="skill-item">Unity</span>
+                        <span class="skill-item">GitHub</span>
+                        <span class="skill-item">VS Code</span>
+                        <span class="skill-item">PhpStorm</span>
+                        <span class="skill-item">Canva</span>
+                        <span class="skill-item">Figma</span>
+                        <span class="skill-item">MySQL Workbench</span>
+                        <span class="skill-item">PHPMyAdmin</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal and Social Skills -->
+            <div class="skills-row" data-direction="right">
+                <div class="skills-label">Personal Skills</div>
+
+                <div class="skills-track-window">
+                    <div class="skills-track">
+                        <span class="skill-item">Problem Solving</span>
+                        <span class="skill-item">Creativity</span>
+                        <span class="skill-item">Teamwork</span>
+                        <span class="skill-item">Independence</span>
+                        <span class="skill-item">Adaptability</span>
+                        <span class="skill-item">Confident</span>
+                        <span class="skill-item">Initiative</span>
+                        <span class="skill-item">Leader</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Personal Interests -->
+    <section class="interests-section page-section reveal">
+
+        <div class="section-heading">
+            <p class="section-eyebrow">OUTSIDE OF DEVELOPMENT</p>
+            <h2>My <span>interests</span></h2>
+            <p>Things I enjoy doing in my free time.</p>
+        </div>
+
+        <!-- Interactive Interest Cards -->
+        <div class="interest-gallery">
+
+            <!-- Music Interest -->
+            <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     data-tagline="The soundtrack to everything I do"
+                     data-facts="Rock at heart|Avenged Sevenfold|Anything but rap"
+                     data-image-2="assets/interests/music-2.jpg">
+                <div class="interest-preview">
+                    <span class="interest-icon">♪</span>
+                    <h3>Music</h3>
+                    <span class="interest-hint">Explore ↗</span>
+                </div>
+
+                <div class="interest-detail">
+                    <div class="interest-image">
+                        <img src="assets/interests/music.jpg" alt="Music">
+                    </div>
+
+                    <div class="interest-content">
+                        <h3>Music</h3>
+                        <p>
+                            Music is a big part of my life. I listen to a lot
+                            of rock, but my taste is quite broad. Anything but rap though.
+                            My favorite band is Avenged Sevenfold.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Guitar Interest -->
+            <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     data-tagline="Ten months in, still chasing every riff"
+                     data-facts="Self-taught|Schecter Synyster Custom-S|Every A7X song is the goal"
+                     data-image-2="assets/interests/guitar-2.jpg">
+                <div class="interest-preview">
+                    <span class="interest-icon">♫</span>
+                    <h3>Guitar</h3>
+                    <span class="interest-hint">Explore ↗</span>
+                </div>
+
+                <div class="interest-detail">
+                    <div class="interest-image">
+                        <img src="assets/interests/guitar.jpg" alt="Guitar">
+                    </div>
+
+                    <div class="interest-content">
+                        <h3>Guitar</h3>
+                        <p>
+                            I've been teaching myself guitar for about 10 months now.
+                            I also bought a Schecter Synyster Custom-S guitar worth
+                            2K euro's. I am trying to learn every song from
+                            Avenged Sevenfold there is.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Gaming Interest -->
+            <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     data-tagline="Beautiful worlds, brutal bosses"
+                     data-facts="Every genre|Souls-likes|Atmosphere first"
+                     data-image-2="assets/interests/gaming-2.jpg">
+                <div class="interest-preview">
+                    <span class="interest-icon">⌘</span>
+                    <h3>Gaming</h3>
+                    <span class="interest-hint">Explore ↗</span>
+                </div>
+
+                <div class="interest-detail">
+                    <div class="interest-image">
+                        <img src="assets/interests/gaming.jpg" alt="Gaming">
+                    </div>
+
+                    <div class="interest-content">
+                        <h3>Gaming</h3>
+                        <p>
+                            I play pretty much every genre of games, but my favourite
+                            has to be souls-likes. I love the beautiful worlds,
+                            challenging gameplay and incredible atmosphere these
+                            games create.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Space Interest -->
+            <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     data-tagline="So much out there left to discover"
+                     data-facts="Astronomy|Planets, stars and galaxies|Endlessly curious"
+                     data-image-2="assets/interests/space-2.jpg">
+                <div class="interest-preview">
+                    <span class="interest-icon">✦</span>
+                    <h3>Space</h3>
+                    <span class="interest-hint">Explore ↗</span>
+                </div>
+
+                <div class="interest-detail">
+                    <div class="interest-image">
+                        <img src="assets/interests/space.jpg" alt="Space">
+                    </div>
+
+                    <div class="interest-content">
+                        <h3>Space</h3>
+                        <p>
+                            I'm fascinated by space, astronomy and everything beyond
+                            our own planet. I find the universe incredibly beautiful
+                            and mysterious, and I love learning about planets, stars,
+                            galaxies and the countless things we have yet to discover.
+                            The sheer scale of space and how much there is still left
+                            to explore never stops amazing me.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Sports Interest -->
+            <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     data-tagline="Always moving, always playing"
+                     data-facts="Volleyball for 9 years|Gym a few times a week|Bowling and pool"
+                     data-image-2="assets/interests/sports-2.jpg">
+                <div class="interest-preview">
+                    <span class="interest-icon">⌁</span>
+                    <h3>Sports</h3>
+                    <span class="interest-hint">Explore ↗</span>
+                </div>
+
+                <div class="interest-detail">
+                    <div class="interest-image">
+                        <img src="assets/interests/sports.jpg" alt="Sports">
+                    </div>
+
+                    <div class="interest-content">
+                        <h3>Sports</h3>
+                        <p>
+                            I've played volleyball for 9 years, which has always been
+                            a big part of my life. I still enjoy staying active and
+                            challenging myself, so nowadays I go to the gym a few
+                            times a week. Besides that, I like doing other activities
+                            with friends, such as bowling and playing pool.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Relationships Interest -->
+            <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     data-tagline="The people who mean the world to me"
+                     data-facts="My girlfriend|Two very close friends|Family comes first"
+                     data-image-2="assets/interests/gf-2.jpg">
+                <div class="interest-preview">
+                    <span class="interest-icon">♡</span>
+                    <h3>Relationship</h3>
+                    <span class="interest-hint">Explore ↗</span>
+                </div>
+
+                <div class="interest-detail">
+                    <div class="interest-image">
+                        <img src="assets/interests/gf.jpg" alt="Personal relationships">
+                    </div>
+
+                    <div class="interest-content">
+                        <p class="section-eyebrow">MY INTERESTS</p>
+                        <h3>Relationship</h3>
+                        <p>
+                            I have a wonderful girlfriend and two very close friends
+                            who mean the world to me. Even though we've known each
+                            other for a relatively short time, we've built an
+                            incredibly strong bond. I truly value having them in my
+                            life and appreciate all the memories we make together.
+                            Family is just as important to me. I care deeply about
+                            them and will almost always put their happiness and
+                            well-being before my own. The people closest to me are
+                            a huge part of who I am, and I wouldn't trade them for
+                            anything.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="experience-section page-section reveal">
+
+        <div class="section-heading">
+            <p class="section-eyebrow">MY EXPERIENCE</p>
+            <h2>Where I've <span>worked</span></h2>
+        </div>
+
+        <!-- Albert Heijn Work Experience -->
+        <article class="experience-card">
+            <div class="experience-date">August 2024 - Now</div>
+
+            <div class="experience-content">
+                <h3>Albert Heijn</h3>
+                <p class="experience-role">Fresh Food Department</p>
+                <p>
+                    I am currently working in the fresh food department.
+                    This experience helped me develop teamwork,
+                    communication and responsibility.
+                </p>
+            </div>
+        </article>
+
+        <!-- ROC Midden Nederland Internship -->
+        <article class="experience-card">
+            <div class="experience-date">09/2025 - 02/2026</div>
+
+            <div class="experience-content">
+                <h3>ROC Midden Nederland</h3>
+                <p class="experience-role">Intern</p>
+                <p>
+                    My internship here was basically part teacher, part ICT helpdesk, I also still help on open days
+                    to show incoming students what they're getting into.
+                </p>
+            </div>
+        </article>
+
+        <!-- Monkey Town Internship -->
+        <article class="experience-card">
+            <div class="experience-date">2021, a month</div>
+
+            <div class="experience-content">
+                <h3>Monkey Town</h3>
+                <p class="experience-role">Intern</p>
+                <p>
+                    During my internship at Monkey Town, I learned how to communicate
+                    with customers, work effectively in a team, take responsibility
+                    and work independently. I also improved my ability to interact
+                    with children and parents in a friendly and professional way.
+                </p>
+            </div>
+        </article>
+
+        <!-- Community Centre Internship -->
+        <article class="experience-card">
+            <div class="experience-date">2021, a month</div>
+
+            <div class="experience-content">
+                <h3>Wijkcentrum 't Middelpunt</h3>
+                <p class="experience-role">Intern</p>
+                <p>
+                    During my internship at Wijkcentrum 't Middelpunt, I learned how
+                    to serve customers, communicate with elderly people and provide
+                    hospitality. I gained experience working behind the bar,
+                    preparing coffee and food, restocking shelves, doing dishes and
+                    helping organize activities. I also improved my social skills
+                    and learned to work independently as well as part of a team.
+                </p>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<!-- Site Footer -->
+<footer class="site-footer">
+    <p>© <span class="current-year"></span> Nick Heinhuis</p>
+    <p>Designed and developed by me.</p>
+</footer>
+
+</body>
+
+</html>
