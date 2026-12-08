@@ -172,7 +172,8 @@
         <div class="section-heading">
             <p class="section-eyebrow">OUTSIDE OF DEVELOPMENT</p>
             <h2>My <span>interests</span></h2>
-            <p>Things I enjoy doing in my free time.</p>
+            <p>Things I enjoy doing in my free time. <strong class="click-hint">Click a card to open it <span
+                    aria-hidden="true">↗</span></strong></p>
         </div>
 
         <!-- Interactive Interest Cards -->
@@ -180,179 +181,188 @@
 
             <!-- Music Interest -->
             <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     aria-label="Music: click to open"
+                     data-scene="music"
                      data-tagline="The soundtrack to everything I do"
                      data-facts="Rock at heart|Avenged Sevenfold|Anything but rap"
-                     data-image-2="assets/interests/music-2.jpg">
+                     data-image-2="assets/interests/band.jpg">
                 <div class="interest-preview">
-                    <span class="interest-icon">♪</span>
+                    <span class="interest-number" aria-hidden="true">01</span>
                     <h3>Music</h3>
-                    <span class="interest-hint">Explore ↗</span>
+                    <span class="interest-cta" aria-hidden="true">Click to open <span
+                            class="interest-arrow">↗</span></span>
                 </div>
 
                 <div class="interest-detail">
                     <div class="interest-image">
                         <img src="assets/interests/music.jpg" alt="Music">
                     </div>
-
                     <div class="interest-content">
                         <h3>Music</h3>
-                        <p>
-                            Music is a big part of my life. I listen to a lot
-                            of rock, but my taste is quite broad. Anything but rap though.
-                            My favorite band is Avenged Sevenfold.
-                        </p>
+                        <span class="interest-cta interest-cta-solid" aria-hidden="true">Click to open <span
+                                class="interest-arrow">↗</span></span>
                     </div>
                 </div>
+
+                <p class="interest-description" hidden>Music is a big part of my life. I listen to a lot of rock and
+                    metal but my taste is quite broad. I'll listen to anything but rap though. My favorite band is
+                    without a doubt Avenged Sevenfold. With the GOAT Synyster Gates.</p>
             </article>
 
             <!-- Guitar Interest -->
             <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     aria-label="Guitar: click to open"
+                     data-scene="guitar"
                      data-tagline="Ten months in, still chasing every riff"
                      data-facts="Self-taught|Schecter Synyster Custom-S|Every A7X song is the goal"
-                     data-image-2="assets/interests/guitar-2.jpg">
+                     data-image-2="assets/interests/gitaren.png">
                 <div class="interest-preview">
-                    <span class="interest-icon">♫</span>
+                    <span class="interest-number" aria-hidden="true">02</span>
                     <h3>Guitar</h3>
-                    <span class="interest-hint">Explore ↗</span>
+                    <span class="interest-cta" aria-hidden="true">Click to open <span
+                            class="interest-arrow">↗</span></span>
                 </div>
 
                 <div class="interest-detail">
                     <div class="interest-image">
                         <img src="assets/interests/guitar.jpg" alt="Guitar">
                     </div>
-
                     <div class="interest-content">
                         <h3>Guitar</h3>
-                        <p>
-                            I've been teaching myself guitar for about 10 months now.
-                            I also bought a Schecter Synyster Custom-S guitar worth
-                            2K euro's. I am trying to learn every song from
-                            Avenged Sevenfold there is.
-                        </p>
+                        <span class="interest-cta interest-cta-solid" aria-hidden="true">Click to open <span
+                                class="interest-arrow">↗</span></span>
                     </div>
                 </div>
+
+                <p class="interest-description" hidden>I've been teaching myself guitar since February 2026. I started
+                    off with a simple Fender Stratocaster, then an Ibanez Jem Jr and now I bought a Schecter Synyster
+                    Custom-S guitar worth 2K euro's. I am trying to learn every song from Avenged Sevenfold there
+                    is.</p>
             </article>
 
             <!-- Gaming Interest -->
             <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     aria-label="Gaming: click to open"
+                     data-scene="gaming"
                      data-tagline="Beautiful worlds, brutal bosses"
                      data-facts="Every genre|Souls-likes|Atmosphere first"
-                     data-image-2="assets/interests/gaming-2.jpg">
+                     data-image-2="assets/interests/terraria.jpg">
                 <div class="interest-preview">
-                    <span class="interest-icon">⌘</span>
+                    <span class="interest-number" aria-hidden="true">03</span>
                     <h3>Gaming</h3>
-                    <span class="interest-hint">Explore ↗</span>
+                    <span class="interest-cta" aria-hidden="true">Click to open <span
+                            class="interest-arrow">↗</span></span>
                 </div>
 
                 <div class="interest-detail">
                     <div class="interest-image">
                         <img src="assets/interests/gaming.jpg" alt="Gaming">
                     </div>
-
                     <div class="interest-content">
                         <h3>Gaming</h3>
-                        <p>
-                            I play pretty much every genre of games, but my favourite
-                            has to be souls-likes. I love the beautiful worlds,
-                            challenging gameplay and incredible atmosphere these
-                            games create.
-                        </p>
+                        <span class="interest-cta interest-cta-solid" aria-hidden="true">Click to open <span
+                                class="interest-arrow">↗</span></span>
                     </div>
                 </div>
+
+                <p class="interest-description" hidden>I play pretty much every genre of games. I enjoy playing solo and
+                    with friends, ofcourse I choose with friends over solo. I also play a lot of FPS but my favourite
+                    has to be souls-likes or survival games. I love the beautiful worlds, challenging gameplay and
+                    incredible atmosphere these games create.</p>
             </article>
 
             <!-- Space Interest -->
             <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     aria-label="Space: click to open"
+                     data-scene="space"
                      data-tagline="So much out there left to discover"
-                     data-facts="Astronomy|Planets, stars and galaxies|Endlessly curious"
-                     data-image-2="assets/interests/space-2.jpg">
+                     data-facts="Astronomy|Planets, stars and galaxies|Endlessly curious">
                 <div class="interest-preview">
-                    <span class="interest-icon">✦</span>
+                    <span class="interest-number" aria-hidden="true">04</span>
                     <h3>Space</h3>
-                    <span class="interest-hint">Explore ↗</span>
+                    <span class="interest-cta" aria-hidden="true">Click to open <span
+                            class="interest-arrow">↗</span></span>
                 </div>
 
                 <div class="interest-detail">
                     <div class="interest-image">
                         <img src="assets/interests/space.jpg" alt="Space">
                     </div>
-
                     <div class="interest-content">
                         <h3>Space</h3>
-                        <p>
-                            I'm fascinated by space, astronomy and everything beyond
-                            our own planet. I find the universe incredibly beautiful
-                            and mysterious, and I love learning about planets, stars,
-                            galaxies and the countless things we have yet to discover.
-                            The sheer scale of space and how much there is still left
-                            to explore never stops amazing me.
-                        </p>
+                        <span class="interest-cta interest-cta-solid" aria-hidden="true">Click to open <span
+                                class="interest-arrow">↗</span></span>
                     </div>
                 </div>
+
+                <p class="interest-description" hidden>I'm fascinated by space, astronomy and everything beyond our own
+                    planet. I find the universe incredibly beautiful and mysterious, and I love learning about planets,
+                    stars, galaxies and the countless things we have yet to discover. The sheer scale of space and how
+                    much there is still left to explore never stops amazing me.</p>
             </article>
 
             <!-- Sports Interest -->
             <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     aria-label="Sports: click to open"
+                     data-scene="sports"
                      data-tagline="Always moving, always playing"
                      data-facts="Volleyball for 9 years|Gym a few times a week|Bowling and pool"
                      data-image-2="assets/interests/sports-2.jpg">
                 <div class="interest-preview">
-                    <span class="interest-icon">⌁</span>
+                    <span class="interest-number" aria-hidden="true">05</span>
                     <h3>Sports</h3>
-                    <span class="interest-hint">Explore ↗</span>
+                    <span class="interest-cta" aria-hidden="true">Click to open <span
+                            class="interest-arrow">↗</span></span>
                 </div>
 
                 <div class="interest-detail">
                     <div class="interest-image">
                         <img src="assets/interests/sports.jpg" alt="Sports">
                     </div>
-
                     <div class="interest-content">
                         <h3>Sports</h3>
-                        <p>
-                            I've played volleyball for 9 years, which has always been
-                            a big part of my life. I still enjoy staying active and
-                            challenging myself, so nowadays I go to the gym a few
-                            times a week. Besides that, I like doing other activities
-                            with friends, such as bowling and playing pool.
-                        </p>
+                        <span class="interest-cta interest-cta-solid" aria-hidden="true">Click to open <span
+                                class="interest-arrow">↗</span></span>
                     </div>
                 </div>
+
+                <p class="interest-description" hidden>I've played volleyball for 9 years, which has always been a big
+                    part of my life. I still enjoy staying active and challenging myself, so nowadays I go to the gym a
+                    few times a week. Besides that, I like doing other activities with friends, such as bowling and
+                    playing pool.</p>
             </article>
 
             <!-- Relationships Interest -->
             <article class="interest-card" tabindex="0" role="button" aria-haspopup="dialog"
+                     aria-label="Relationship: click to open"
+                     data-scene="relationship"
                      data-tagline="The people who mean the world to me"
                      data-facts="My girlfriend|Two very close friends|Family comes first"
-                     data-image-2="assets/interests/gf-2.jpg">
+                     data-image-2="assets/interests/vrienden.jpg">
                 <div class="interest-preview">
-                    <span class="interest-icon">♡</span>
+                    <span class="interest-number" aria-hidden="true">06</span>
                     <h3>Relationship</h3>
-                    <span class="interest-hint">Explore ↗</span>
+                    <span class="interest-cta" aria-hidden="true">Click to open <span
+                            class="interest-arrow">↗</span></span>
                 </div>
 
                 <div class="interest-detail">
                     <div class="interest-image">
                         <img src="assets/interests/gf.jpg" alt="Personal relationships">
                     </div>
-
                     <div class="interest-content">
-                        <p class="section-eyebrow">MY INTERESTS</p>
                         <h3>Relationship</h3>
-                        <p>
-                            I have a wonderful girlfriend and two very close friends
-                            who mean the world to me. Even though we've known each
-                            other for a relatively short time, we've built an
-                            incredibly strong bond. I truly value having them in my
-                            life and appreciate all the memories we make together.
-                            Family is just as important to me. I care deeply about
-                            them and will almost always put their happiness and
-                            well-being before my own. The people closest to me are
-                            a huge part of who I am, and I wouldn't trade them for
-                            anything.
-                        </p>
+                        <span class="interest-cta interest-cta-solid" aria-hidden="true">Click to open <span
+                                class="interest-arrow">↗</span></span>
                     </div>
                 </div>
+
+                <p class="interest-description" hidden>I have a wonderful girlfriend and two very close friends who mean
+                    the world to me. Even though we've known each other for a relatively short time, we've built an
+                    incredibly strong bond. I truly value having them in my life and appreciate all the memories we make
+                    together. Family is just as important to me. I care deeply about them and will almost always put
+                    their happiness and well-being before my own. The people closest to me are a huge part of who I am,
+                    and I wouldn't trade them for anything.</p>
             </article>
 
         </div>

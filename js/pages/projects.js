@@ -114,6 +114,6 @@ const projects = [
     `).join("");
 
     // Shared with projects-3d.js
-    window.__pj = { root, list, items: projects, imgSrc: (i) => projects[i].image };
+    window.__pj = {root, list, items: projects, imgSrc: (i) => projects[i].image};
     document.dispatchEvent(new Event("projects:ready"));
 })();

@@ -9,7 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function initializeHome() {
     initializeHackerText();
-    initializeToothSparkle();
 }
 
 
@@ -20,7 +19,7 @@ function initializeHackerText() {
 
     if (!letters.length) return;
 
-    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=";
+    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=<>/{}[]";
 
     const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -28,41 +27,15 @@ function initializeHackerText() {
 
     if (prefersReducedMotion) return;
 
-
-    /* ---------------- Store Original Characters ---------------- */
-
-    letters.forEach(letter => {
-        letter.dataset.original = letter.textContent;
-        letter.dataset.scrambling = "false";
-    });
-
-
-    /* ---------------- Lock Letter Widths ---------------- */
-
-    function lockLetterWidths() {
-        letters.forEach(letter => {
-            letter.textContent = letter.dataset.original;
-            letter.style.width = "auto";
-        });
-
-        letters.forEach(letter => {
-            const width = letter.getBoundingClientRect().width;
-            letter.style.width = `${width}px`;
-        });
-    }
-
-
-    /* ---------------- Scramble Individual Letter ---------------- */
-
     function scrambleLetter(letter) {
         if (letter.dataset.scrambling === "true") return;
 
+        const originalCharacter = letter.dataset.original;
+
         letter.dataset.scrambling = "true";
 
-        const originalCharacter = letter.dataset.original;
-        const duration = 600;
-        const interval = 100;
-
+        const duration = 300 + Math.random() * 400;
+        const interval = 180;
         let elapsed = 0;
 
         letter.classList.add("is-scrambling");
@@ -84,81 +57,55 @@ function initializeHackerText() {
         }, interval);
     }
 
+    // Every letter gets exactly one turn per round, in random order.
+    // Only when all letters have had their turn does a new round start.
+    let queue = [];
 
-    /* ---------------- Continuous Random Animation ---------------- */
-
-    function startRandomScramble() {
-        const availableLetters = Array.from(letters).filter(
-            letter => letter.dataset.scrambling !== "true"
-        );
-
-        if (availableLetters.length > 0) {
-            const shuffledLetters = availableLetters.sort(
-                () => Math.random() - 0.5
-            );
-
-            const amount = Math.min(shuffledLetters.length, 2);
-
-            for (let i = 0; i < amount; i++) {
-                scrambleLetter(shuffledLetters[i]);
-            }
+    function nextRound() {
+        queue = Array.from(letters);
+        for (let i = queue.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [queue[i], queue[j]] = [queue[j], queue[i]];
         }
-
-        setTimeout(startRandomScramble, 350);
     }
 
+    function startRandomScramble() {
+        const amount = 2;
 
-    /* ---------------- Initialize Hacker Animation ---------------- */
+        for (let i = 0; i < amount; i++) {
+            if (!queue.length) nextRound();
+            scrambleLetter(queue.pop());
+        }
+
+        const nextDelay = 250 + Math.random() * 400;
+
+        setTimeout(startRandomScramble, nextDelay);
+    }
+
+    letters.forEach(letter => {
+        letter.dataset.original = letter.textContent;
+        letter.dataset.scrambling = "false";
+    });
+
+    // Lock each letter to the width of its real character, so the scrambling
+    // characters can't push the neighbouring letters around
+    function lockLetterWidths() {
+        letters.forEach(letter => {
+            letter.style.width = "";
+        });
+        letters.forEach(letter => {
+            if (letter.dataset.scrambling === "true") return;
+            letter.style.width = letter.getBoundingClientRect().width + "px";
+        });
+    }
 
     lockLetterWidths();
 
     let resizeTimeout;
-
     window.addEventListener("resize", () => {
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(lockLetterWidths, 200);
     });
 
     startRandomScramble();
-}
-
-
-/* ---------------- Tooth Sparkle Animation ---------------- */
-
-function initializeToothSparkle() {
-    const sparkle = document.querySelector(".tooth-sparkle");
-
-    if (!sparkle) return;
-
-    const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion) return;
-
-
-    /* ---------------- Schedule Random Sparkle ---------------- */
-
-    function scheduleSparkle() {
-        const nextSparkle = 4000 + Math.random() * 2500;
-
-        setTimeout(() => {
-            sparkle.classList.remove("is-sparkling");
-
-            void sparkle.offsetWidth;
-
-            sparkle.classList.add("is-sparkling");
-
-            setTimeout(() => {
-                sparkle.classList.remove("is-sparkling");
-                scheduleSparkle();
-            }, 600);
-
-        }, nextSparkle);
-    }
-
-
-    /* ---------------- Start Sparkle Animation ---------------- */
-
-    scheduleSparkle();
 }

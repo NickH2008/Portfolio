@@ -22,12 +22,12 @@
     scrollPerProject: 0.8,   // viewport heights of scrolling per project
     follow: 0.08,            // 0-1: how fast the ribbon catches up (lower = floatier)
 
-    sheetWidth: 0.38,        // photo width as a fraction of the viewport width
+    sheetWidth: 0.34,        // photo width as a fraction of the viewport width
     aspect: 9 / 16,          // photo height / width
-    radius: 0.15,            // pillar radius, in viewport widths (smaller = tighter curl)
-    turns: 1.5,              // how many times the ribbon goes around the pillar in total
-    spacing: 0.9,            // distance between photos along the pillar, in photo widths
-    tilt: 45,                // degrees each photo leans along the spiral
+    radius: 0.24,            // pillar radius, in viewport widths (smaller = tighter curl)
+    turns: 1.25,            // how many times the ribbon goes around the pillar in total
+    spacing: 1.3,            // distance between photos along the pillar, in photo widths
+    tilt: 0,                 // degrees each photo leans (0 = straight)
     backFade: 0.35,          // how much photos on the far side fade into the background
     lift: 0.0,               // vertical offset of the ribbon, in viewport heights
 
@@ -61,27 +61,30 @@
     void main() {
       vUv = uv;
       float k = 1.0 - uFlat;
-      float u = uv.x;
+      float v = uv.y;
       float t = uTime * 0.55 + uPhase;
       float sp = clamp(abs(uVel), 0.0, 1.0);
       vec3 p = position;
 
+      // optional lean (0 = the photos hang straight, like a vertical pillar)
       float tc = cos(uTilt * k);
       float ts = sin(uTilt * k);
       p.xy = vec2(p.x * tc - p.y * ts, p.x * ts + p.y * tc);
 
-      float ang = (u - 0.5) * 2.0 * (0.9 * uVel + 0.12 * sin(t * 0.8)) * uFlutter * k;
-      float y = p.y * cos(ang);
-      float z = p.y * sin(ang);
+      // paper twist while scrolling
+      float ang = (v - 0.5) * 2.0 * (0.9 * uVel + 0.12 * sin(t * 0.8)) * uFlutter * k;
+      float x = p.x * cos(ang);
+      float z = p.x * sin(ang);
 
-      z += sin(u * 5.0 + t) * uW * (0.012 + 0.05 * sp) * uFlutter * k;
-      z += (u - 0.5) * (u - 0.5) * uW * 0.3 * uVel * uFlutter * k;
-      y += sin(t * 1.3 + u * 2.0) * 5.0 * k;
+      z += sin(v * 5.0 + t) * uW * (0.012 + 0.05 * sp) * uFlutter * k;
+      z += (v - 0.5) * (v - 0.5) * uW * 0.3 * uVel * uFlutter * k;
+      x += sin(t * 1.3 + v * 2.0) * 5.0 * k;
 
-      float a = y / uR;
+      // the photo's width wraps around a VERTICAL pillar
+      float a = x / uR;
       float r = uR + z;
-      vec3 q = vec3(p.x, r * sin(a), r * cos(a) - uR);
-      q = mix(q, vec3(p.x, y, z), uFlat);
+      vec3 q = vec3(r * sin(a), p.y, r * cos(a) - uR);
+      q = mix(q, vec3(x, p.y, z), uFlat);
       vPos = q;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(q, 1.0);
     }
@@ -245,6 +248,33 @@
       return m;
     });
 
+    // ----- shooting stars: one flies across with every project change, plus a few on their own -----
+    let starTimer = 0;
+    function shoot() {
+      if (!visible || document.hidden) return;
+      const el = document.createElement('span');
+      el.className = 'pj-star';
+      el.setAttribute('aria-hidden', 'true');
+      stage.appendChild(el);
+      const w = stage.clientWidth, h = stage.clientHeight;
+      const ang = 24 + Math.random() * 10;                       // degrees below horizontal
+      const dist = w + 500;
+      const x0 = -260 - Math.random() * 200;
+      const y0 = h * (0.02 + Math.random() * 0.4);
+      const rad = ang * Math.PI / 180;
+      const anim = el.animate([
+        { opacity: 0, transform: 'translate(' + x0 + 'px,' + y0 + 'px) rotate(' + ang + 'deg)' },
+        { opacity: 1, offset: 0.12 },
+        { opacity: 1, offset: 0.8 },
+        { opacity: 0, transform: 'translate(' + (x0 + dist * Math.cos(rad)) + 'px,' + (y0 + dist * Math.sin(rad)) + 'px) rotate(' + ang + 'deg)' }
+      ], { duration: 1500 + Math.random() * 700, easing: 'cubic-bezier(0.4, 0, 0.7, 1)' });
+      anim.onfinish = () => el.remove();
+    }
+    function ambientStar() {
+      starTimer = setTimeout(() => { shoot(); ambientStar(); }, 3500 + Math.random() * 3500);
+    }
+    ambientStar();
+
     // ----- navigation cells -----
     const cells = items.map((p, i) => {
       const b = document.createElement('button');
@@ -263,12 +293,12 @@
       target.addEventListener(type, fn, Object.assign({ signal: ac.signal }, opts));
 
     let vw = 1, vh = 1, sheetW = 1, sheetH = 1, R = 1, stepAngle = 0.5;
-    let dx = 0;
+    let dy = 0;
     const openLocal = new THREE.Vector3();
     let tiltRad = 0;
     let target = 0;
     let posS = 0, vel = 0, anyOpen = 0;
-    let raf = 0, visible = true;
+    let raf = 0, visible = true, lastScroll = -1e6;
     let shown = -1, swapTimer = 0;
     let st = null;
     let trackTop = 0;
@@ -290,7 +320,7 @@
       sheetH = Math.round(sheetW * CONFIG.aspect);
       R = vw * CONFIG.radius;
       stepAngle = (Math.PI * 2 * CONFIG.turns) / n;
-      dx = sheetW * CONFIG.spacing;
+      dy = sheetH * CONFIG.spacing;
       tiltRad = THREE.MathUtils.degToRad(CONFIG.tilt);
 
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -321,8 +351,8 @@
 
       proxies.forEach((m, i) => {
         const th = i * stepAngle;
-        m.position.set(i * dx, R * Math.sin(th), R * Math.cos(th));
-        m.rotation.set(-th, 0, tiltRad);
+        m.position.set(R * Math.sin(th), -i * dy, R * Math.cos(th));
+        m.rotation.set(0, th, tiltRad);
       });
 
       if (!st) {   // native fallback: tall track + sticky stage
@@ -381,6 +411,7 @@
 
     function show(i, instant) {
       shown = i;
+      if (!instant) shoot();
       ui.count.textContent = pad2(i + 1);
       cells.forEach((c, k) => c.setAttribute('aria-current', k === i ? 'true' : 'false'));
 
@@ -468,6 +499,7 @@
 
     // scrolling closes a photo that was opened by touch
     on(window, 'scroll', () => {
+      lastScroll = performance.now();
       if (ptrIdx >= 0 && touchOpenAt && !mouse.inside && !touchPending &&
           Math.abs(window.scrollY - touchOpenY) > 12) {
         clearTimeout(touchHold);
@@ -495,11 +527,12 @@
       vel += (clamp((target - posS) * 1.5, -1, 1) - vel) * 0.12;
 
       // screw motion: the pillar turns and slides, so the ribbon keeps flowing past
-      cylinder.rotation.x = posS * stepAngle;
-      cylinder.position.x = -posS * dx;
+      cylinder.rotation.y = -posS * stepAngle;
+      cylinder.position.y = vh * CONFIG.lift + posS * dy;
 
+      // while the page is scrolling, an opened photo closes so the ribbon keeps turning
       if (mouse.inside) {
-        ptrIdx = hit(mouse.x, mouse.y);
+        ptrIdx = now - lastScroll < 200 ? -1 : hit(mouse.x, mouse.y);
         stage.style.cursor = ptrIdx >= 0 ? 'pointer' : '';
       }
       const o = openIdx();
@@ -521,8 +554,8 @@
 
         s.fade = CONFIG.backFade * ease(clamp((s.aN - 1.0) / (Math.PI - 1.0), 0, 1));
 
-        s.mesh.position.set(i * dx, R * Math.sin(th), R * Math.cos(th)).lerp(openLocal, f);
-        s.mesh.rotation.x = -(th - f * aw);
+        s.mesh.position.set(R * Math.sin(th), -i * dy, R * Math.cos(th)).lerp(openLocal, f);
+        s.mesh.rotation.y = th - f * aw;
         s.mesh.scale.setScalar(1 + CONFIG.openScale * f);
 
         const u = s.mat.uniforms;
@@ -577,6 +610,7 @@
         if (ro) ro.disconnect();
         cancelAnimationFrame(raf);
         clearTimeout(swapTimer);
+        clearTimeout(starTimer);
         clearTimeout(touchPress);
         clearTimeout(touchHold);
         if (st) st.kill(true);

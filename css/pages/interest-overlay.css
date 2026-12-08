@@ -30,8 +30,7 @@ html.io-lock {
 .io-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(4, 7, 12, 0.78);
-    backdrop-filter: blur(10px);
+    background: rgba(4, 7, 12, 0.9);
     opacity: 0;
     transition: opacity 0.6s ease;
 }
@@ -48,6 +47,8 @@ html.io-lock {
     border-radius: 22px;
     background: var(--color-background-light);
     box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+    transform-origin: center;
+    will-change: transform;
 }
 
 /* The clicked card's image, zooming out of the card */
@@ -89,14 +90,13 @@ html.io-lock {
     height: 46vmax;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(37, 133, 255, 0.28), transparent 65%);
-    filter: blur(20px);
+    will-change: transform;
     animation: io-drift 16s ease-in-out infinite alternate;
 }
 
 .io-blob-1 {
     top: -20vmax;
     left: -14vmax;
-    transform: translate3d(calc(var(--mx) * 30px), calc(var(--my) * 30px), 0);
 }
 
 .io-blob-2 {
@@ -114,9 +114,14 @@ html.io-lock {
         linear-gradient(rgba(84, 160, 255, 0.07) 1px, transparent 1px),
         linear-gradient(90deg, rgba(84, 160, 255, 0.07) 1px, transparent 1px);
     background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 72%);
-    transform: translate3d(calc(var(--mx) * -14px), calc(var(--my) * -14px), 0);
+}
+
+/* fades the grid out towards the edges (cheaper than a mask) */
+.io-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 25%, var(--color-background-light) 78%);
 }
 
 .io-ghost {
@@ -131,7 +136,8 @@ html.io-lock {
     text-transform: uppercase;
     white-space: nowrap;
     -webkit-text-stroke: 1px rgba(84, 160, 255, 0.13);
-    transform: translate3d(calc(-50% + var(--mx) * 40px), calc(-50% + var(--my) * 24px), 0);
+    transform: translate(-50%, -50%);
+    will-change: translate;
 }
 
 .io-ghost span {
@@ -205,23 +211,17 @@ html.io-lock {
     margin: 0;
 }
 
+/* mouse parallax is applied by the script through the "translate" property */
 .io-par {
-    transition: transform 0.12s linear;
-}
-
-.io-fig-left .io-par {
-    transform: translate3d(calc(var(--mx) * -22px), calc(var(--my) * -16px), 0);
+    will-change: translate;
 }
 
 .io-fig-right {
     margin-top: 14vh;
 }
 
-.io-fig-right .io-par {
-    transform: translate3d(calc(var(--mx) * 28px), calc(var(--my) * 20px), 0);
-}
-
 .io-float {
+    will-change: transform;
     animation: io-bob 7s ease-in-out infinite;
 }
 
@@ -284,46 +284,11 @@ html.io-lock {
     padding: 5px 11px;
     border-radius: 99px;
     background: rgba(8, 11, 18, 0.7);
-    backdrop-filter: blur(6px);
     color: var(--color-primary-light);
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-}
-
-/* Right column when there is no second image: a glowing icon orb */
-.io-orb {
-    display: grid;
-    aspect-ratio: 1;
-    width: min(100%, 300px);
-    margin-inline: auto;
-    place-items: center;
-    border: 1px solid rgba(84, 160, 255, 0.35);
-    border-radius: 50%;
-    background:
-        radial-gradient(circle at 30% 25%, rgba(84, 160, 255, 0.35), transparent 55%),
-        var(--color-surface);
-    box-shadow: 0 0 80px rgba(37, 133, 255, 0.25), inset 0 0 40px rgba(37, 133, 255, 0.12);
-    color: var(--color-text);
-    font-size: clamp(4rem, 9vw, 8rem);
-}
-
-.io-orb::before {
-    content: "";
-    position: absolute;
-    inset: -22px;
-    border: 1px dashed rgba(84, 160, 255, 0.35);
-    border-radius: 50%;
-    animation: io-spin 28s linear infinite;
-}
-
-.io-fig-right .io-orb {
-    position: relative;
-}
-
-@keyframes io-spin {
-    to { transform: rotate(360deg); }
 }
 
 .io-image-2 {
@@ -336,7 +301,7 @@ html.io-lock {
 .io-center {
     position: relative;
     text-align: center;
-    transform: translate3d(calc(var(--mx) * 8px), calc(var(--my) * 6px), 0);
+    will-change: translate;
 }
 
 .io-eyebrow {
@@ -494,6 +459,11 @@ html.io-lock {
    Everything with .io-anim is hidden until the overlay gets .is-ready,
    then each piece plays its own animation, delayed by --d (ms). */
 
+.io:not(.is-ready) .io-bg,
+.io:not(.is-ready) .io-scene {
+    visibility: hidden;
+}
+
 .io-anim {
     opacity: 0;
 }
@@ -533,8 +503,8 @@ html.io-lock {
 }
 
 @keyframes io-up {
-    from { opacity: 0; transform: translateY(26px); filter: blur(6px); }
-    to   { opacity: 1; transform: none; filter: blur(0); }
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: none; }
 }
 
 @keyframes io-char {
@@ -543,13 +513,13 @@ html.io-lock {
 }
 
 @keyframes io-from-left {
-    from { opacity: 0; transform: translateX(-120px) rotate(-12deg) scale(0.85); filter: blur(8px); }
-    to   { opacity: 1; transform: rotate(-3deg); filter: blur(0); }
+    from { opacity: 0; transform: translateX(-120px) rotate(-12deg) scale(0.85); }
+    to   { opacity: 1; transform: rotate(-3deg); }
 }
 
 @keyframes io-from-right {
-    from { opacity: 0; transform: translateX(120px) rotate(12deg) scale(0.85); filter: blur(8px); }
-    to   { opacity: 1; transform: rotate(3deg); filter: blur(0); }
+    from { opacity: 0; transform: translateX(120px) rotate(12deg) scale(0.85); }
+    to   { opacity: 1; transform: rotate(3deg); }
 }
 
 @keyframes io-bar {
@@ -598,14 +568,21 @@ html.io-lock {
     .io-fig-left { grid-area: left; }
     .io-fig-right { grid-area: right; margin-top: 24px; }
 
+    /* no second photo: the first one takes the whole row */
+    .io-stage:not(.has-right) .io-fig-left {
+        grid-column: 1 / -1;
+        max-width: 300px;
+        margin-inline: auto;
+    }
+
+    .io-stage:not(.has-right) .io-fig-right {
+        display: none;
+    }
+
     .io-fig-left .io-frame,
     .io-fig-right .io-frame {
         aspect-ratio: 4 / 5;
         max-height: none;
-    }
-
-    .io-orb {
-        width: min(100%, 220px);
     }
 
     .io-arrow-label {
@@ -645,16 +622,651 @@ html.io-lock {
         opacity: 1;
     }
 
-    .io-fig-left .io-par,
-    .io-fig-right .io-par,
+    .io-par,
     .io-center,
-    .io-blob-1,
-    .io-grid,
     .io-ghost {
-        transform: none;
+        translate: none !important;
     }
 
     .io-fig-left { transform: rotate(-3deg); }
     .io-fig-right { transform: rotate(3deg); }
-    .io-ghost { transform: translate(-50%, -50%); }
+}
+
+
+/* =========================================================
+   INTEREST SCENES
+   A small animation that plays when each interest opens.
+   .io-scene-back sits behind the content (ambient),
+   .io-scene sits in front (things flying across the screen).
+   ========================================================= */
+
+.io-scene,
+.io-scene-back {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    container-type: size;
+}
+
+.io-scene-back {
+    z-index: 1;
+}
+
+.io-scene {
+    z-index: 4;
+}
+
+.io-scene *,
+.io-scene-back * {
+    position: absolute;
+}
+
+.io-scene svg,
+.io-scene-back svg {
+    display: block;
+}
+
+
+/* ---------------- Music: a swarm of bats ---------------- */
+
+.sc-bat {
+    top: 0;
+    left: 0;
+    width: clamp(70px, 11cqw, 150px);
+    will-change: transform;
+    animation: sc-bat-fly var(--dur) cubic-bezier(0.45, 0.1, 0.55, 0.9) var(--delay) both;
+}
+
+.sc-bat-flip {
+    position: static;
+}
+
+.sc-bat svg {
+    position: static;
+    width: 100%;
+    height: auto;
+}
+
+.sc-wing {
+    transform-box: view-box;
+    transform-origin: 100px 56px;
+    animation: sc-flap var(--flap, 0.17s) ease-in-out infinite alternate;
+}
+
+@keyframes sc-flap {
+    from { transform: scaleY(1) rotate(0deg); }
+    to   { transform: scaleY(0.38) rotate(-8deg); }
+}
+
+@keyframes sc-bat-fly {
+    0%   { transform: translate(var(--x0), var(--y0)) scale(calc(var(--s) * 0.5)) rotate(8deg); }
+    33%  { transform: translate(var(--x1), var(--y1)) scale(calc(var(--s) * 0.9)) rotate(-6deg); }
+    66%  { transform: translate(var(--x2), var(--y2)) scale(calc(var(--s) * 1.25)) rotate(6deg); }
+    100% { transform: translate(var(--x3), var(--y3)) scale(calc(var(--s) * 0.6)) rotate(-4deg); }
+}
+
+.sc-note {
+    bottom: -10cqh;
+    left: var(--x);
+    color: var(--color-primary-light);
+    font-size: var(--s);
+    opacity: 0;
+    text-shadow: 0 0 12px rgba(84, 160, 255, 0.7);
+    animation: sc-note-rise var(--dur) ease-out var(--delay) infinite;
+}
+
+@keyframes sc-note-rise {
+    0%   { opacity: 0; transform: translate(0, 0) rotate(-10deg); }
+    15%  { opacity: 0.8; }
+    100% { opacity: 0; transform: translate(var(--dx), -95cqh) rotate(14deg); }
+}
+
+
+/* ---------------- Guitar: lightning + a shower of picks ---------------- */
+
+.sc-flash {
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    animation: sc-flash 1.2s ease-out 0.25s both;
+}
+
+@keyframes sc-flash {
+    0%   { opacity: 0; }
+    6%   { opacity: 0.8; }
+    14%  { opacity: 0; }
+    24%  { opacity: 0.55; }
+    40%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+.sc-bolt {
+    top: -2cqh;
+    left: var(--x);
+    width: clamp(70px, 9cqw, 130px);
+    opacity: 0;
+    animation: sc-bolt 1.2s ease-out 0.25s both;
+}
+
+.sc-bolt svg {
+    position: static;
+    width: 100%;
+    filter: drop-shadow(0 0 14px #8cc4ff);
+}
+
+@keyframes sc-bolt {
+    0%   { opacity: 0; }
+    5%   { opacity: 1; }
+    16%  { opacity: 0; }
+    22%  { opacity: 1; }
+    45%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+.io-scroll.is-shaking {
+    animation: sc-shake 0.55s linear 0.25s;
+}
+
+@keyframes sc-shake {
+    0%, 100% { translate: 0 0; }
+    15% { translate: -7px 3px; }
+    30% { translate: 6px -4px; }
+    45% { translate: -5px -2px; }
+    60% { translate: 4px 4px; }
+    80% { translate: -2px 1px; }
+}
+
+
+/* ---------------- Gaming: rising embers + a level-up toast ---------------- */
+
+.sc-glow {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 55cqh;
+    background: radial-gradient(ellipse at 50% 120%, rgba(255, 120, 30, 0.34), transparent 65%);
+    opacity: 0;
+    animation: io-fade 1.6s ease-out 0.2s forwards;
+}
+
+.sc-ember {
+    bottom: -4cqh;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffd27a 0%, #ff7a1a 55%, transparent 72%);
+    opacity: 0;
+    animation: sc-ember-rise var(--dur) ease-out var(--delay) infinite;
+}
+
+@keyframes sc-ember-rise {
+    0%   { opacity: 0; transform: translate(0, 0) scale(1); }
+    12%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), -105cqh) scale(0.3); }
+}
+
+.sc-toast {
+    top: 7cqh;
+    left: 50%;
+    padding: 10px 26px;
+    border: 3px solid #ffd34d;
+    background: rgba(8, 11, 18, 0.9);
+    box-shadow: 0 0 0 3px #000, 6px 6px 0 rgba(255, 211, 77, 0.35);
+    color: #ffd34d;
+    font-family: "Courier New", monospace;
+    font-size: clamp(1rem, 2.2cqw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    animation: sc-toast 3.6s steps(14, end) 0.5s both;
+}
+
+@keyframes sc-toast {
+    0%   { opacity: 0; transform: translate(-50%, -140%); }
+    12%  { opacity: 1; transform: translate(-50%, 0); }
+    80%  { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, -140%); }
+}
+
+
+/* ---------------- Space: stars, shooting stars, a planet ---------------- */
+
+.sc-star {
+    top: var(--y);
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0;
+    animation: sc-twinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+
+@keyframes sc-twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.6); }
+    50%      { opacity: var(--o); transform: scale(1.25); }
+}
+
+.sc-shoot {
+    top: var(--y);
+    left: var(--x);
+    width: 130px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #fff);
+    opacity: 0;
+    transform: rotate(28deg);
+    animation: sc-shoot var(--dur) ease-in var(--delay) infinite;
+}
+
+@keyframes sc-shoot {
+    0%   { opacity: 0; transform: rotate(28deg) translateX(0); }
+    3%   { opacity: 1; }
+    14%  { opacity: 0; transform: rotate(28deg) translateX(46cqw); }
+    100% { opacity: 0; transform: rotate(28deg) translateX(46cqw); }
+}
+
+.sc-planet {
+    top: 50%;
+    right: 5cqw;
+    width: clamp(90px, 12cqw, 180px);
+    margin-top: calc(clamp(90px, 12cqw, 180px) / -2);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #9fd0ff, #3a6fd8 55%, #14224a);
+    box-shadow: inset -10px -10px 24px rgba(0, 0, 0, 0.5), 0 0 40px rgba(84, 160, 255, 0.3);
+    opacity: 0;
+    animation: io-fade 2s ease-out 0.3s forwards, sc-planet-drift 24s ease-in-out infinite alternate;
+}
+
+.sc-planet::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -34%;
+    width: 168%;
+    height: 24%;
+    border: 3px solid rgba(190, 220, 255, 0.55);
+    border-radius: 50%;
+    transform: translateY(-50%) rotate(-18deg);
+}
+
+@keyframes sc-planet-drift {
+    from { translate: 0 0; }
+    to   { translate: -26px 22px; }
+}
+
+
+/* ---------------- Sports: a volleyball crossing the screen ---------------- */
+
+.sc-ball-x {
+    top: 0;
+    left: 0;
+    width: clamp(64px, 8cqw, 110px);
+    will-change: transform;
+    animation: sc-ball-x 3s linear 0.3s both;
+}
+
+.sc-ball-y {
+    position: static;
+    animation: sc-ball-y 3s linear 0.3s both;
+}
+
+.sc-ball-spin {
+    position: static;
+    animation: sc-ball-spin 3s linear 0.3s both;
+}
+
+.sc-ball-spin svg {
+    position: static;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+}
+
+@keyframes sc-ball-x {
+    from { transform: translateX(-14cqw); }
+    to   { transform: translateX(112cqw); }
+}
+
+@keyframes sc-ball-y {
+    0%   { transform: translateY(72cqh); animation-timing-function: ease-out; }
+    26%  { transform: translateY(20cqh); animation-timing-function: ease-in; }
+    56%  { transform: translateY(82cqh) scale(1.12, 0.86); animation-timing-function: ease-out; }
+    60%  { transform: translateY(82cqh) scale(0.9, 1.1); animation-timing-function: ease-out; }
+    80%  { transform: translateY(50cqh); animation-timing-function: ease-in; }
+    100% { transform: translateY(26cqh); }
+}
+
+@keyframes sc-ball-spin {
+    to { transform: rotate(1100deg); }
+}
+
+.sc-spike {
+    bottom: 12cqh;
+    left: 50%;
+    color: #ffd34d;
+    font-size: clamp(2.6rem, 8cqw, 6.5rem);
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-shadow: 3px 3px 0 #1d2b4a, -2px -2px 0 #1d2b4a, 2px -2px 0 #1d2b4a, -2px 2px 0 #1d2b4a, 0 0 28px rgba(255, 211, 77, 0.5);
+    opacity: 0;
+    animation: sc-spike 1.7s ease-out 1.75s both;
+}
+
+@keyframes sc-spike {
+    0%   { opacity: 0; transform: translateX(-50%) scale(0.2) rotate(-14deg); }
+    18%  { opacity: 1; transform: translateX(-50%) scale(1.3) rotate(-8deg); }
+    32%  { transform: translateX(-50%) scale(1) rotate(-8deg); }
+    80%  { opacity: 1; transform: translateX(-50%) scale(1) rotate(-8deg); }
+    100% { opacity: 0; transform: translateX(-50%) scale(1.15) rotate(-8deg); }
+}
+
+
+/* ---------------- Relationship: hearts around the photo ---------------- */
+
+.sc-heart {
+    top: var(--y);
+    left: var(--x);
+    color: #ff4d6d;
+    font-size: var(--s);
+    line-height: 1;
+    text-shadow: 0 0 14px rgba(255, 77, 109, 0.8);
+    opacity: 0;
+    animation: sc-heart-float var(--dur) ease-in-out var(--delay) infinite;
+}
+
+@keyframes sc-heart-float {
+    0%   { opacity: 0; transform: translate(0, 12px) scale(0.5); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), -80px) scale(1.1) rotate(var(--rot)); }
+}
+
+.sc-burst {
+    top: 50%;
+    left: 50%;
+    color: #ff4d6d;
+    font-size: var(--s);
+    line-height: 1;
+    text-shadow: 0 0 14px rgba(255, 77, 109, 0.8);
+    opacity: 0;
+    animation: sc-burst 1.8s cubic-bezier(0.2, 0.7, 0.3, 1) var(--delay) both;
+}
+
+@keyframes sc-burst {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+    15%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.2) rotate(var(--rot)); }
+}
+
+.sc-beat {
+    top: var(--y);
+    left: var(--x);
+    color: #ff4d6d;
+    font-size: clamp(3rem, 6cqw, 5.5rem);
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(255, 77, 109, 0.9);
+    opacity: 0;
+    animation: io-fade 0.6s ease-out 0.2s forwards, sc-beat 1.15s ease-in-out 0.2s infinite;
+}
+
+@keyframes sc-beat {
+    0%, 100% { scale: 1; }
+    14%      { scale: 1.3; }
+    28%      { scale: 1; }
+    42%      { scale: 1.2; }
+    60%      { scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .io-scene,
+    .io-scene-back {
+        display: none;
+    }
+}
+
+
+/* ---------------- Guitar: a bat dives down, swoops up and hangs at the top ---------------- */
+
+.sc-dive-bat {
+    top: 0;
+    left: 0;
+    width: clamp(80px, 12cqw, 170px);
+    will-change: transform;
+    animation: sc-dive 5.6s cubic-bezier(0.45, 0.05, 0.4, 1) 1.3s both;
+}
+
+.sc-dive-flip {
+    position: static;
+}
+
+.sc-dive-bat svg {
+    position: static;
+    width: 100%;
+    height: auto;
+}
+
+/* flaps while it flies (27 half-beats), then stays with its wings folded */
+.sc-dive-bat .sc-wing {
+    animation: sc-flap 0.18s ease-in-out 27 alternate both;
+}
+
+@keyframes sc-dive {
+    0%   { transform: translate(44cqw, -30cqh) scale(1) rotate(0deg); }
+    26%  { transform: translate(30cqw, 52cqh) scale(2.1) rotate(-12deg); }
+    46%  { transform: translate(52cqw, 86cqh) scale(2.4) rotate(8deg); }
+    74%  { transform: translate(78cqw, 34cqh) scale(1.5) rotate(-10deg); }
+    90%  { transform: translate(74cqw, 6cqh) scale(1.05) rotate(-4deg); }
+    100% { transform: translate(74cqw, 1cqh) scale(1) rotate(180deg); }
+}
+
+/* Image version: bigger, no wing flapping, ends upright at the top centre */
+.sc-dive-bat.is-image {
+    width: clamp(150px, 22cqw, 320px);
+    animation-name: sc-dive-image;
+}
+
+.sc-dive-bat.is-image img,
+.sc-bat.is-image img {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sc-bat.is-image {
+    width: clamp(90px, 13cqw, 190px);
+}
+
+/* translate(calc(N cqw - 50%)) puts the image's centre at N% of the width */
+@keyframes sc-dive-image {
+    0%   { transform: translate(calc(50cqw - 50%), -35cqh) scale(1) rotate(0deg); }
+    26%  { transform: translate(calc(30cqw - 50%), 52cqh) scale(1.9) rotate(-10deg); }
+    46%  { transform: translate(calc(55cqw - 50%), 82cqh) scale(2.1) rotate(8deg); }
+    74%  { transform: translate(calc(72cqw - 50%), 34cqh) scale(1.4) rotate(-8deg); }
+    90%  { transform: translate(calc(54cqw - 50%), 8cqh) scale(1.15) rotate(3deg); }
+    100% { transform: translate(calc(50cqw - 50%), 2cqh) scale(1.1) rotate(0deg); }
+}
+
+
+/* ---------------- Space: whirlpool galaxy ---------------- */
+
+.sc-vortex {
+    top: 50%;
+    left: 50%;
+    width: min(120cqh, 90cqw);
+    aspect-ratio: 1;
+    margin: calc(min(120cqh, 90cqw) / -2) 0 0 calc(min(120cqh, 90cqw) / -2);
+    opacity: 0;
+    animation: io-fade 2.2s ease-out 0.2s forwards;
+}
+
+.sc-vortex-core {
+    inset: 30%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(176, 120, 255, 0.5) 18%, rgba(98, 50, 220, 0.3) 45%, transparent 70%);
+}
+
+.sc-vortex-arms {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+    animation: sc-vortex-spin 70s linear infinite;
+}
+
+.sc-vortex-inner {
+    animation-duration: 38s;
+}
+
+@keyframes sc-vortex-spin {
+    to { transform: rotate(360deg); }
+}
+
+
+/* ---------------- Titles ---------------- */
+
+/* Space: purple, glowing */
+.io[data-scene="space"] .io-ch {
+    background: linear-gradient(180deg, #f1e6ff 10%, #b388ff 50%, #7c3aed 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    filter: drop-shadow(0 0 14px rgba(150, 90, 255, 0.75));
+}
+
+/* Guitar: black and white stripes, like the Schecter Synyster Custom-S */
+.io[data-scene="guitar"] .io-ch {
+    background: repeating-linear-gradient(115deg, #000 0 0.11em, #fff 0.11em 0.22em);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-stroke: 0.03em rgba(255, 255, 255, 0.75);
+}
+
+
+/* Space: keep the text readable on top of the whirlpool */
+.io[data-scene="space"] .io-center::before {
+    content: "";
+    position: absolute;
+    inset: -40px -50px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(6, 4, 20, 0.92) 30%, rgba(6, 4, 20, 0.7) 60%, transparent 78%);
+}
+
+.io[data-scene="space"] .io-text,
+.io[data-scene="space"] .io-tagline {
+    color: #ece6ff;
+    text-shadow: 0 1px 10px rgba(6, 4, 20, 0.95), 0 0 3px rgba(6, 4, 20, 0.9);
+}
+
+.io[data-scene="space"] .io-tagline {
+    color: #d3b8ff;
+}
+
+.io[data-scene="space"] .io-eyebrow {
+    color: #c9a8ff;
+    text-shadow: 0 0 8px rgba(6, 4, 20, 1);
+}
+
+.io[data-scene="space"] .io-facts li {
+    border-color: rgba(179, 136, 255, 0.55);
+    background: rgba(14, 8, 38, 0.92);
+    color: #f1e9ff;
+}
+
+
+/* Sports: volleyball-coloured title that hops like a ball */
+.io[data-scene="sports"] .io-ch {
+    font-style: italic;
+    background: linear-gradient(180deg, #ffe27a 0 33%, #fff 33% 55%, #2f8bff 55% 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-stroke: 0.03em #0b1630;
+    filter: drop-shadow(0 4px 0 #0b1630);
+}
+
+.io.is-ready[data-scene="sports"] .io-ch {
+    animation: io-char 0.95s var(--io-ease) calc(var(--d, 0) * 1ms) both,
+               sc-hop 0.7s cubic-bezier(0.3, 0, 0.4, 1) calc(var(--d, 0) * 1ms + 1500ms) 2;
+}
+
+@keyframes sc-hop {
+    0%, 100% { translate: 0 0; }
+    40% { translate: 0 -0.28em; }
+    70% { translate: 0 0; }
+    80% { translate: 0 -0.06em; }
+}
+
+
+/* Music: electric stage-light colours */
+.io[data-scene="music"] .io-ch {
+    background: linear-gradient(180deg, #ffffff 5%, #6ee7ff 40%, #3b82ff 70%, #8b5cf6 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    filter: drop-shadow(0 0 14px rgba(59, 130, 255, 0.65));
+}
+
+/* Gaming: a golden "souls-like" title that flickers like a bonfire */
+.io[data-scene="gaming"] .io-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    filter: drop-shadow(0 0 14px rgba(255, 140, 40, 0.55));
+}
+
+.io[data-scene="gaming"] .io-ch {
+    background: linear-gradient(180deg, #fff6d0 5%, #f5c451 45%, #b8661a 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.io.is-ready[data-scene="gaming"] .io-title {
+    animation: sc-bonfire 3.4s ease-in-out 1.8s infinite;
+}
+
+@keyframes sc-bonfire {
+    0%, 100% { filter: drop-shadow(0 0 14px rgba(255, 140, 40, 0.5)); }
+    18% { filter: drop-shadow(0 0 22px rgba(255, 150, 50, 0.85)); }
+    34% { filter: drop-shadow(0 0 12px rgba(255, 130, 30, 0.4)); }
+    55% { filter: drop-shadow(0 0 26px rgba(255, 160, 60, 0.9)); }
+    75% { filter: drop-shadow(0 0 16px rgba(255, 140, 40, 0.55)); }
+}
+
+/* Relationship: a pink title that beats like a heart */
+.io[data-scene="relationship"] .io-ch {
+    background: linear-gradient(180deg, #ffe3ea 10%, #ff6b8a 55%, #e0194a);
+    background-clip: text;
+    -webkit-background-clip: text;
+    filter: drop-shadow(0 0 14px rgba(255, 77, 109, 0.6));
+}
+
+.io[data-scene="relationship"] .io-title::after {
+    content: " ♥";
+    display: inline-block;
+    color: #ff4d6d;
+    -webkit-text-fill-color: #ff4d6d;
+    font-size: 0.55em;
+    vertical-align: 0.4em;
+    animation: sc-beat 1.15s ease-in-out infinite;
+}
+
+.io.is-ready[data-scene="relationship"] .io-title {
+    animation: sc-title-beat 1.15s ease-in-out 1.6s infinite;
+}
+
+@keyframes sc-title-beat {
+    0%, 60%, 100% { scale: 1; }
+    14% { scale: 1.04; }
+    42% { scale: 1.03; }
+}
+
+/* Relationship: a longer word, so a slightly smaller title that never wraps */
+.io[data-scene="relationship"] .io-title {
+    font-size: clamp(2rem, 3.7vw, 4.4rem);
+    white-space: nowrap;
 }

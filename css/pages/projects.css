@@ -294,3 +294,34 @@
     letter-spacing: 2px;
     pointer-events: none;
 }
+
+
+/* Shooting stars */
+
+.pj-star {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 190px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgba(140, 196, 255, 0.55) 60%, #fff);
+    transform-origin: 100% 50%;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pj-star::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px 3px #fff, 0 0 20px 8px rgba(84, 160, 255, 0.8), 0 0 40px 14px rgba(84, 160, 255, 0.35);
+    transform: translateY(-50%);
+}

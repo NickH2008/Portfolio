@@ -22,7 +22,7 @@
     object-fit: cover;
 }
 
-.about-profile-content>p {
+.about-profile-content > p {
     margin-top: 20px;
     color: var(--color-text-muted);
 }
@@ -127,10 +127,9 @@
     font-size: 0.95rem;
     font-weight: 700;
     white-space: nowrap;
-    transition:
-        border-color var(--transition-fast),
-        background var(--transition-fast),
-        color var(--transition-fast);
+    transition: border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .skill-item:hover {
@@ -171,6 +170,25 @@
     border-top: 1px solid var(--color-border);
 }
 
+.click-hint {
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--color-primary-light);
+    animation: hint-nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes hint-nudge {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(6px);
+    }
+}
+
 .interest-gallery {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -200,10 +218,9 @@
     border: 1px solid var(--color-border);
     border-radius: 7px;
     background: var(--color-surface);
-    transition:
-        inset 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.3s ease,
-        box-shadow 0.4s ease;
+    transition: inset 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
 }
 
 .interest-card:hover,
@@ -211,9 +228,6 @@
     z-index: 10;
     outline: none;
 }
-
-
-/* ---------------- Interest Card Expanded Background ---------------- */
 
 .interest-card:hover::before,
 .interest-card:focus-visible::before {
@@ -223,7 +237,7 @@
 }
 
 
-/* ---------------- Interest Preview ---------------- */
+/* ---------------- Interest Preview (before hovering) ---------------- */
 
 .interest-preview {
     position: absolute;
@@ -233,14 +247,12 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 14px;
     overflow: hidden;
     border-radius: 7px;
     background: var(--color-surface);
-    opacity: 1;
-    transition:
-        opacity 0.35s ease,
-        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.35s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .interest-card:hover .interest-preview,
@@ -250,44 +262,84 @@
     pointer-events: none;
 }
 
-
-/* ---------------- Interest Icons ---------------- */
-
-.interest-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-    border: 1px solid var(--color-border);
-    border-radius: 5px;
-    background: var(--color-background-light);
-    color: var(--color-primary-light);
-    font-size: 1.6rem;
-    transition:
-        transform 0.4s ease,
-        background 0.3s ease;
-}
-
-.interest-card:hover .interest-icon,
-.interest-card:focus-visible .interest-icon {
-    transform: translateY(-8px);
-    background: var(--color-primary);
+.interest-number {
+    color: transparent;
+    font-size: 3.4rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    -webkit-text-stroke: 1px var(--color-primary-light);
 }
 
 .interest-preview h3 {
-    font-size: 1.1rem;
+    font-size: 1.25rem;
     white-space: nowrap;
 }
 
-.interest-hint {
-    color: var(--color-text-muted);
-    font-size: 0.75rem;
-    opacity: 0.65;
+
+/* ---------------- Click-to-open button ---------------- */
+
+.interest-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border: 1px solid var(--color-primary);
+    border-radius: 99px;
+    color: var(--color-primary-light);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* a ring that keeps pulsing outward so the card clearly asks to be clicked */
+.interest-cta::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--color-primary-light);
+    border-radius: inherit;
+    opacity: 0;
+    animation: cta-pulse 2.2s ease-out infinite;
+}
+
+.interest-arrow {
+    display: inline-block;
+    animation: cta-arrow 1.6s ease-in-out infinite;
+}
+
+.interest-cta-solid {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+@keyframes cta-pulse {
+    0% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.35, 1.9);
+    }
+}
+
+@keyframes cta-arrow {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(3px, -3px);
+    }
 }
 
 
-/* ---------------- Expanded Interest Content ---------------- */
+/* ---------------- Hover state: image + title + button ---------------- */
 
 .interest-detail {
     position: absolute;
@@ -299,10 +351,9 @@
     border-radius: 7px;
     opacity: 0;
     visibility: hidden;
-    transition:
-        inset 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.4s ease,
-        visibility 0s linear 0.4s;
+    transition: inset 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    visibility 0s linear 0.4s;
 }
 
 .interest-card:hover .interest-detail,
@@ -310,14 +361,10 @@
     inset: -45px -12px;
     opacity: 1;
     visibility: visible;
-    transition:
-        inset 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.4s ease 0.1s,
-        visibility 0s;
+    transition: inset 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease 0.1s,
+    visibility 0s;
 }
-
-
-/* ---------------- Interest Images ---------------- */
 
 .interest-image {
     position: absolute;
@@ -335,9 +382,9 @@
     inset: 0;
     border-radius: inherit;
     background: linear-gradient(to top,
-            rgba(5, 9, 17, 0.95) 0%,
-            rgba(5, 9, 17, 0.65) 40%,
-            rgba(5, 9, 17, 0.05) 100%);
+    rgba(5, 9, 17, 0.9) 0%,
+    rgba(5, 9, 17, 0.35) 45%,
+    rgba(5, 9, 17, 0.05) 100%);
 }
 
 .interest-image img {
@@ -354,26 +401,19 @@
     transform: scale(1);
 }
 
-
-/* ---------------- Interest Description ---------------- */
-
 .interest-content {
     position: absolute;
     inset: auto 0 0;
     z-index: 2;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    min-width: 0;
-    max-height: 100%;
-    overflow-y: auto;
+    align-items: flex-start;
+    gap: 14px;
     padding: 26px;
-    background: transparent;
     transform: translateY(20px);
     opacity: 0;
-    transition:
-        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.4s ease;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
 }
 
 .interest-card:hover .interest-content,
@@ -383,24 +423,10 @@
     transition-delay: 0.15s;
 }
 
-.interest-content .section-eyebrow {
-    margin-bottom: 10px;
-    color: var(--color-primary-light);
-    font-size: 0.65rem;
-    letter-spacing: 2px;
-}
-
 .interest-content h3 {
-    margin-bottom: 10px;
     color: white;
-    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
     line-height: 1.2;
-}
-
-.interest-content>p:last-child {
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 0.85rem;
-    line-height: 1.7;
 }
 
 
@@ -435,7 +461,7 @@
     font-size: 0.9rem;
 }
 
-.experience-content>p:last-child {
+.experience-content > p:last-child {
     color: var(--color-text-muted);
 }
 
@@ -490,10 +516,6 @@
     .interest-content {
         padding: 18px;
     }
-
-    .interest-content>p:last-child {
-        font-size: 0.8rem;
-    }
 }
 
 
@@ -544,22 +566,17 @@
         inset: -10px -4px;
     }
 
-    .interest-preview {
-        flex-direction: row;
-        justify-content: flex-start;
-        padding: 15px;
+    .interest-number {
+        font-size: 2.6rem;
     }
 
     .interest-preview h3 {
-        flex: 1;
-        font-size: 0.95rem;
-        white-space: normal;
+        font-size: 1.05rem;
     }
 
-    .interest-icon {
-        width: 42px;
-        height: 42px;
-        flex-shrink: 0;
+    .interest-cta {
+        padding: 7px 13px;
+        font-size: 0.68rem;
     }
 
     .interest-content {
@@ -568,19 +585,6 @@
 
     .interest-content h3 {
         font-size: 1.2rem;
-    }
-
-    .interest-content .section-eyebrow {
-        font-size: 0.55rem;
-    }
-
-    .interest-content>p:last-child {
-        font-size: 0.75rem;
-        line-height: 1.5;
-    }
-
-    .interest-hint {
-        display: none;
     }
 
     .experience-card {
@@ -606,11 +610,6 @@
         opacity: 1;
         transform: none;
         pointer-events: auto;
-    }
-
-    .interest-card:hover .interest-icon {
-        transform: none;
-        background: var(--color-background-light);
     }
 
     .interest-card:hover .interest-detail {
@@ -643,7 +642,6 @@
     .interest-card::before,
     .interest-card,
     .interest-preview,
-    .interest-icon,
     .interest-detail,
     .interest-content,
     .interest-image img {
