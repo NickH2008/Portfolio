@@ -51,7 +51,7 @@ const projects = [
         url: "https://592503.klas4s24.mid-ica.nl/JS-game/"
     },
     {
-        title: "Ergowijzer",
+        title: "Ergowijzer Website",
         year: "2025",
         category: "Web Development",
         type: "PERSONAL PROJECT",
@@ -62,7 +62,29 @@ const projects = [
         url: "https://592503.klas4s24.mid-ica.nl/ergowijzer/"
     },
     {
-        title: "Hamershof",
+        title: "Bedrijven Portaal Website",
+        year: "2025",
+        category: "Web Development",
+        type: "CUSTOMER PROJECT",
+        image: "assets/projects/roc-bedrijvenportaal.jpg",
+        alt: "bedrijven portaal website project preview",
+        description: "A website made for a customer, a business portal for ROC Midden Nederland.",
+        technologies: ["HTML", "CSS", "Javascript", "PHP"],
+        url: "hhttps://www.figma.com/design/Ohzn8H5EMS41ExPCA69siE/Stage-Projecten-1?node-id=0-1&t=8v2nO4nooqmn5lAa-1"
+    },
+    {
+        title: "Oriëntatie Website",
+        year: "2025",
+        category: "Web Development",
+        type: "CUSTOMER PROJECT",
+        image: "assets/projects/roc-orientatie.jpg",
+        alt: "oriëntatie website project preview",
+        description: "A website made for a customer, supposed to be used for open days on school.",
+        technologies: ["HTML", "CSS", "Javascript", "PHP"],
+        url: "https://www.figma.com/design/Ohzn8H5EMS41ExPCA69siE/Stage-Projecten-1?node-id=1572-576&t=8v2nO4nooqmn5lAa-1"
+    },
+    {
+        title: "Hamershof Website",
         year: "2025",
         category: "Web Development",
         type: "CUSTOMER PROJECT",
