@@ -70,7 +70,7 @@ const projects = [
         alt: "bedrijven portaal website project preview",
         description: "A website made for a customer, a business portal for ROC Midden Nederland.",
         technologies: ["HTML", "CSS", "Javascript", "PHP"],
-        url: "hhttps://www.figma.com/design/Ohzn8H5EMS41ExPCA69siE/Stage-Projecten-1?node-id=0-1&t=8v2nO4nooqmn5lAa-1"
+        url: "https://www.figma.com/design/Ohzn8H5EMS41ExPCA69siE/Stage-Projecten-1?node-id=0-1&t=bA3S481H95XWts6j-1"
     },
     {
         title: "Oriëntatie Website",
