@@ -103,7 +103,7 @@ const projects = [
         alt: "Stemadvies website + Mobile App project preview",
         description: "A website made for a customer, replacement for the old Hamershof site.",
         technologies: ["HTML", "CSS", "JavaScript", "PHP",".NET MAUI"],
-        url: "https://github.com/NickH2008/stemadvies-numerouno-cms.git"
+        url: "https://www.figma.com/design/BdWjTeHxOqMA3G625mM8qM/Stemadvies---DMG?node-id=0-1&t=K3Vsa48NN6efUJ2y-1"
     },
     {
         title: "Invent-Wipe",
@@ -114,7 +114,7 @@ const projects = [
         alt: "invent-wipe website project preview",
         description: "A website made for a customer, replacement for the old Hamershof site.",
         technologies: ["HTML", "CSS", "Python", "PHP"],
-        url: "https://github.com/Mohammedshaker17/Invent-Wipe-DMG.git"
+        url: "https://www.figma.com/design/BdWjTeHxOqMA3G625mM8qM/Stemadvies---DMG?node-id=34-2&t=K3Vsa48NN6efUJ2y-1"
     },
     {
         title: "Toughbooks",
@@ -125,7 +125,7 @@ const projects = [
         alt: "toughbooks website project preview",
         description: "A website made for a customer, Basically wordpress but made with PHP API.",
         technologies: ["HTML", "CSS", "Javascript", "PHP"],
-        url: "https://592503.klas4s24.mid-ica.nl/projects.html"
+        url: "https://www.figma.com/design/3DkBwJqgDTHox9ByDArJAq/Toughbook-framework?node-id=0-1&t=Z03ue0eAnp4vQhxh-1"
     }
 ];
 
