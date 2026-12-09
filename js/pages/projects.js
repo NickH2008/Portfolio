@@ -62,6 +62,17 @@ const projects = [
         url: "https://592503.klas4s24.mid-ica.nl/ergowijzer/"
     },
     {
+        title: "Hamershof",
+        year: "2025",
+        category: "Web Development",
+        type: "CUSTOMER PROJECT",
+        image: "assets/projects/hamershof.jpg",
+        alt: "Hamershof website project preview",
+        description: "A website made for a customer, replacement for the old Hamershof site.",
+        technologies: ["HTML", "CSS", "JavaScript", "PHP"],
+        url: "https://hf.rocole.nl/"
+    },
+    {
         title: "Food Delivery Express",
         year: "2026",
         category: "Group Project",
@@ -82,6 +93,39 @@ const projects = [
         description: "A solo project where I practised switching between Dutch and English using Fetch and asynchronous JavaScript.",
         technologies: ["HTML", "CSS", "JavaScript", "PHP"],
         url: "https://592503.klas4s24.mid-ica.nl/e-learning/"
+    },
+    {
+        title: "Stemadvies",
+        year: "2026",
+        category: "Mobile App + CMS Web",
+        type: "GROUP PROJECT",
+        image: "assets/projects/stemadvies.jpg",
+        alt: "Stemadvies website + Mobile App project preview",
+        description: "A website made for a customer, replacement for the old Hamershof site.",
+        technologies: ["HTML", "CSS", "JavaScript", "PHP",".NET MAUI"],
+        url: "https://github.com/NickH2008/stemadvies-numerouno-cms.git"
+    },
+    {
+        title: "Invent-Wipe",
+        year: "2026",
+        category: "Web Development + USB Scripts",
+        type: "CUSTOMER PROJECT",
+        image: "assets/projects/invent-wipe.jpg",
+        alt: "invent-wipe website project preview",
+        description: "A website made for a customer, replacement for the old Hamershof site.",
+        technologies: ["HTML", "CSS", "Python", "PHP"],
+        url: "https://github.com/Mohammedshaker17/Invent-Wipe-DMG.git"
+    },
+    {
+        title: "Toughbooks",
+        year: "2026",
+        category: "Web Development",
+        type: "CUSTOMER PROJECT",
+        image: "assets/projects/toughbooks.png",
+        alt: "toughbooks website project preview",
+        description: "A website made for a customer, Basically wordpress but made with PHP API.",
+        technologies: ["HTML", "CSS", "Javascript", "PHP"],
+        url: "https://592503.klas4s24.mid-ica.nl/projects.html"
     }
 ];
 
@@ -114,6 +158,6 @@ const projects = [
     `).join("");
 
     // Shared with projects-3d.js
-    window.__pj = { root, list, items: projects, imgSrc: (i) => projects[i].image };
+    window.__pj = {root, list, items: projects, imgSrc: (i) => projects[i].image};
     document.dispatchEvent(new Event("projects:ready"));
 })();
