@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initializeNavigation();
     initializeRevealAnimations();
     initializeCurrentYear();
+    initializeTitleHackerText();
 });
 
 
@@ -74,4 +75,72 @@ function initializeCurrentYear() {
     yearElements.forEach((element) => {
         element.textContent = currentYear;
     });
+}
+
+
+/* ---------------- Browser Tab Hacker Text ---------------- */
+
+function initializeTitleHackerText() {
+    const originalTitle = document.title;
+
+    const characters = "@#$%&*+=<>/{}[]ᔑʖᓵ↸ᒷ⎓⊣⍑╎⋮ꖌꖎᒲ";
+
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion) {
+        return;
+    }
+
+    const letters = originalTitle.split("");
+
+    // Find all positions that can be scrambled.
+    const availableIndexes = letters
+        .map((character, index) => character !== " " ? index : -1)
+        .filter(index => index !== -1);
+
+    // Make sure there are at least two available characters.
+    if (availableIndexes.length < 2) {
+        return;
+    }
+
+    function scrambleTitle() {
+        const scrambled = [...letters];
+
+        // Pick two different random character positions.
+        const first = Math.floor(
+            Math.random() * availableIndexes.length
+        );
+
+        let second;
+
+        do {
+            second = Math.floor(
+                Math.random() * availableIndexes.length
+            );
+        } while (second === first);
+
+        const indexes = [
+            availableIndexes[first],
+            availableIndexes[second]
+        ];
+
+        // Replace the selected characters with hacker characters.
+        indexes.forEach((index) => {
+            scrambled[index] = characters[
+                Math.floor(Math.random() * characters.length)
+                ];
+        });
+
+        document.title = scrambled.join("");
+
+        // Restore the original page title.
+        setTimeout(() => {
+            document.title = originalTitle;
+        }, 350);
+    }
+
+    // Repeat the animation every 700 milliseconds.
+    setInterval(scrambleTitle, 700);
 }
