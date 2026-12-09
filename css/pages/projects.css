@@ -1,8 +1,4 @@
-/* =========================================================
-   PROJECTS PAGE
-   - default: stacked cards
-   - large screens: 3D ribbon (projects-3d.js adds .is-3d)
-   ========================================================= */
+/* ==================   PROJECTS PAGE ======================*/
 
 .projects {
     position: relative;

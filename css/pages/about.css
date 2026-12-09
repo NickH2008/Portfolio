@@ -31,137 +31,6 @@
     margin-bottom: 25px;
 }
 
-
-/* ---------------- Skills Section ---------------- */
-
-.skills-section {
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-    border-top: 1px solid var(--color-border);
-}
-
-.skills-ticker {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    width: 100%;
-    overflow: hidden;
-}
-
-
-/* ---------------- Skills Rows ---------------- */
-
-.skills-row {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    width: 100%;
-    overflow: hidden;
-}
-
-.skills-label {
-    flex-shrink: 0;
-    width: 145px;
-    color: var(--color-primary-light);
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.skills-track-window {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-}
-
-
-/* ---------------- Skills Track ---------------- */
-
-.skills-track {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    width: max-content;
-    will-change: transform;
-}
-
-
-/* ---------------- Skills Track Animations ---------------- */
-
-.skills-row[data-direction="right"] .skills-track,
-.skills-row[data-direction="left"] .skills-track {
-    animation-duration: var(--ticker-duration);
-    animation-timing-function: linear;
-    animation-fill-mode: forwards;
-    animation-iteration-count: infinite;
-}
-
-.skills-row[data-direction="right"] .skills-track {
-    animation-name: ticker-right;
-}
-
-.skills-row[data-direction="left"] .skills-track {
-    animation-name: ticker-left;
-}
-
-.skills-row:hover .skills-track {
-    animation-play-state: paused;
-}
-
-
-/* ---------------- Individual Skill Items ---------------- */
-
-.skill-item {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    min-height: 58px;
-    padding: 12px 25px;
-    border: 1px solid var(--color-border);
-    border-radius: 5px;
-    background: var(--color-surface);
-    color: var(--color-text);
-    font-size: 0.95rem;
-    font-weight: 700;
-    white-space: nowrap;
-    transition: border-color var(--transition-fast),
-    background var(--transition-fast),
-    color var(--transition-fast);
-}
-
-.skill-item:hover {
-    border-color: var(--color-primary);
-    background: var(--color-primary);
-    color: white;
-}
-
-
-/* ---------------- Skills Animation Keyframes ---------------- */
-
-@keyframes ticker-right {
-    from {
-        transform: translateX(var(--ticker-start));
-    }
-
-    to {
-        transform: translateX(var(--ticker-end));
-    }
-}
-
-@keyframes ticker-left {
-    from {
-        transform: translateX(var(--ticker-start));
-    }
-
-    to {
-        transform: translateX(var(--ticker-end));
-    }
-}
-
-
 /* ---------------- Interests Section ---------------- */
 
 .interests-section {
@@ -481,19 +350,6 @@
         margin: 0 auto;
     }
 
-    .skills-row {
-        gap: 15px;
-    }
-
-    .skills-label {
-        width: 115px;
-        font-size: 0.7rem;
-    }
-
-    .skills-track {
-        gap: 10px;
-    }
-
     .interest-gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
@@ -522,30 +378,6 @@
 /* ---------------- Responsive Layout: Phone ---------------- */
 
 @media (max-width: 560px) {
-
-    .skills-ticker {
-        gap: 20px;
-    }
-
-    .skills-row {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .skills-label {
-        width: auto;
-    }
-
-    .skills-track-window {
-        width: 100%;
-    }
-
-    .skill-item {
-        min-height: 45px;
-        padding: 9px 15px;
-        font-size: 0.8rem;
-    }
 
     .interest-gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -633,11 +465,6 @@
 /* ---------------- Reduced Motion Accessibility ---------------- */
 
 @media (prefers-reduced-motion: reduce) {
-
-    .skills-track {
-        animation: none !important;
-        transform: none !important;
-    }
 
     .interest-card::before,
     .interest-card,

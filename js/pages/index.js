@@ -1,3 +1,4 @@
+
 /* ---------------- Page Initialization ---------------- */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -19,7 +20,7 @@ function initializeHackerText() {
 
     if (!letters.length) return;
 
-    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=<>/{}[]";
+    const characters = "@#$%&*+=<>/{}[]ᔑʖᓵ↸ᒷ⎓⊣⍑╎⋮ꖌꖎᒲℸ⌑⊍‽ᑑ∷⍊∴▾∵ᙹꘘᙑ";
 
     const prefersReducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -35,7 +36,7 @@ function initializeHackerText() {
         letter.dataset.scrambling = "true";
 
         const duration = 300 + Math.random() * 400;
-        const interval = 180;
+        const interval = 120;
         let elapsed = 0;
 
         letter.classList.add("is-scrambling");
@@ -43,7 +44,7 @@ function initializeHackerText() {
         const animation = setInterval(() => {
             letter.textContent = characters[
                 Math.floor(Math.random() * characters.length)
-                ];
+            ];
 
             elapsed += interval;
 
@@ -90,9 +91,7 @@ function initializeHackerText() {
     // Lock each letter to the width of its real character, so the scrambling
     // characters can't push the neighbouring letters around
     function lockLetterWidths() {
-        letters.forEach(letter => {
-            letter.style.width = "";
-        });
+        letters.forEach(letter => { letter.style.width = ""; });
         letters.forEach(letter => {
             if (letter.dataset.scrambling === "true") return;
             letter.style.width = letter.getBoundingClientRect().width + "px";
